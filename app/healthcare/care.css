@@ -6,7 +6,7 @@
 
 .gxc{
   &{
-    /* Green, black and white: the same greens as the Graffs.io investor deck. */
+    /* Green, black and white. */
     --ink:#060606; --paper:#FFFFFF; --mist:#F2F6F3; --line:#E1E7E3; --graphite:#515C56;
     --green:#17805A; --green-ink:#0F6143; --green-bright:#3FC08E; --green-pale:#9FE3C2; --green-tint:#E7F4EC; --green-deep:#0D2A20;
     --font:'Geist','Geist Fallback',-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;

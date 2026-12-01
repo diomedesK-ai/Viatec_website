@@ -99,7 +99,6 @@ export function CareSite() {
               <div><div className="num">100,000+</div><p>care-team notes read, with the shipment and authorization records for the same patients.</p></div>
               <div><div className="num">1 month</div><p>to find the cause. The issue was caught and rectified.</p></div>
             </div>
-            {/* CONFIRM BEFORE PUBLISHING: the team line below is taken from the investor deck. */}
             <p className="who">Graffs.io is led by a chief executive from commercial biopharma, with a team covering operations, biopharma strategy, quantitative modeling and enterprise AI engineering. It is advised by a former chief compliance officer, a physician and a venture investor.</p>
           </div>
         </div>
