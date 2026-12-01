@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { HealthcareKeynoteSplash } from "./healthcare-keynote-splash"
 import { KeynoteSplash } from "./keynote-splash"
 
 function GraffsLogo({ size = 24, className = "" }: { size?: number; className?: string }) {
@@ -81,15 +80,17 @@ export function Header() {
               <path d="M9 16h6" />
             </svg>
           </a>
-          <button
-            onClick={() => setKeynoteOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 text-foreground hover:bg-foreground/5 transition-colors cursor-pointer"
-            title={isHealthcare ? "Healthcare Keynote" : "CEO Keynote"}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="6,3 20,12 6,21" />
-            </svg>
-          </button>
+          {!isHealthcare && (
+            <button
+              onClick={() => setKeynoteOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 text-foreground hover:bg-foreground/5 transition-colors cursor-pointer"
+              title="CEO Keynote"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="6,3 20,12 6,21" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <button
@@ -146,24 +147,22 @@ export function Header() {
             </svg>
             Data Questionnaire
           </a>
-          <button
-            onClick={() => { setKeynoteOpen(true); setMenuOpen(false) }}
-            className="flex w-full h-11 items-center justify-center gap-2 rounded-full border border-foreground/15 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors cursor-pointer"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="6,3 20,12 6,21" />
-            </svg>
-            {isHealthcare ? "Healthcare Keynote" : "CEO Keynote"}
-          </button>
+          {!isHealthcare && (
+            <button
+              onClick={() => { setKeynoteOpen(true); setMenuOpen(false) }}
+              className="flex w-full h-11 items-center justify-center gap-2 rounded-full border border-foreground/15 text-foreground text-sm font-medium hover:bg-foreground/5 transition-colors cursor-pointer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="6,3 20,12 6,21" />
+              </svg>
+              CEO Keynote
+            </button>
+          )}
         </div>
       )}
 
-      {keynoteOpen && (
-        isHealthcare ? (
-          <HealthcareKeynoteSplash onClose={() => setKeynoteOpen(false)} />
-        ) : (
-          <KeynoteSplash onClose={() => setKeynoteOpen(false)} />
-        )
+      {keynoteOpen && !isHealthcare && (
+        <KeynoteSplash onClose={() => setKeynoteOpen(false)} />
       )}
     </header>
   )
