@@ -5,9 +5,9 @@ import { Header } from "@/components/header"
 import "./care.css"
 
 export const metadata: Metadata = {
-  title: "Graffs.io | The feed shows a refill gap. The notes say why.",
+  title: "Graffs.io | Find the patients you are missing. Keep them on therapy.",
   description:
-    "A refill gap looks the same in a feed whether the patient quit or the refill stalled. Graffs.io reads the care-team notes behind it onto one patient timeline, so a team can see which it was.",
+    "Graffs.io shows a brand which physicians to reach, what is blocking a start and why refills stall. Every finding shows its evidence, patients stay anonymous, and it runs in the cloud, in your environment or disconnected.",
 }
 
 export default function HealthcarePage() {
