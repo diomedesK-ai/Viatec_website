@@ -9,7 +9,7 @@ export function CareSite() {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (root.current) initCare(root.current)
+    if (root.current) return initCare(root.current)
   }, [])
 
   return (
@@ -18,6 +18,7 @@ export function CareSite() {
         <a href="#cases">Examples</a>
         <a href="#proof">Proof</a>
         <a href="#how">How it works</a>
+        <a href="#model">The model</a>
         <a href="#run">Where it runs</a>
         <a href="#trust">Rules</a>
         <a href="#product">Product</a>
@@ -32,7 +33,7 @@ export function CareSite() {
             <a className="btn" href="#contact" data-message="">Contact us</a>
             <a className="btn ghost" href="#cases">See four examples</a>
           </div>
-          <p className="hero-proof"><b>Four customers.</b> More than $20M in three-year savings identified at one of them, in one month. Runs in the cloud, in your environment or disconnected.</p>
+          <p className="hero-proof"><b>Four customers.</b> More than $20M in three-year savings identified at one of them, in one month. Built on our own pharma model. Runs in the cloud, in your environment or disconnected.</p>
         </div>
       </section>
 
@@ -42,11 +43,15 @@ export function CareSite() {
             <h2>Four examples along the patient journey</h2>
             <span className="hintline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10l9 3.6-3.8 1.5L13.6 19 10 10z"/><path d="M5.5 5.5l2 2M10 3.5V6M3.5 10H6"/></svg>Select a stage</span>
           </div>
-          <div className="rail" id="rail" role="tablist" aria-label="Four examples along the patient journey" data-at="0">
-            <button type="button" role="tab" id="stop-0" aria-controls="case-0" aria-selected="true"><b>Find</b><span>Before the diagnosis</span><em aria-hidden="true">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></em></button>
-            <button type="button" role="tab" id="stop-1" aria-controls="case-1" aria-selected="false"><b>Reach</b><span>Before the treatment choice</span><em aria-hidden="true">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></em></button>
-            <button type="button" role="tab" id="stop-2" aria-controls="case-2" aria-selected="false"><b>Start</b><span>Referral to first shipment</span><em aria-hidden="true">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></em></button>
-            <button type="button" role="tab" id="stop-3" aria-controls="case-3" aria-selected="false"><b>Stay</b><span>On therapy</span><em aria-hidden="true">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></em></button>
+          <div className="railwrap" id="railwrap">
+          <span className="thumb" aria-hidden="true"></span>
+          <div className="rail" id="rail" role="tablist" aria-label="Four examples along the patient journey">
+            <button type="button" role="tab" id="stop-0" aria-controls="case-0" aria-selected="true"><b>Find</b><span>Before the diagnosis</span></button>
+            <button type="button" role="tab" id="stop-1" aria-controls="case-1" aria-selected="false"><b>Reach</b><span>Before the treatment choice</span></button>
+            <button type="button" role="tab" id="stop-2" aria-controls="case-2" aria-selected="false"><b>Start</b><span>Referral to first shipment</span></button>
+            <button type="button" role="tab" id="stop-3" aria-controls="case-3" aria-selected="false"><b>Stay</b><span>On therapy</span></button>
+          </div>
+          <button type="button" className="hop" data-list="cases" data-step="1" aria-label="Go to the next example"><span>Next</span><i className="arrows"></i></button>
           </div>
 
           <div className="stack">
@@ -67,15 +72,15 @@ export function CareSite() {
               </div>
             </div>
             <div className="case-ill">
-              <div className="ill" role="img" aria-label="Illustration of a weekly worklist: four physicians shown by masked identifier and specialty, each with a tier, their own recent signal and a next step.">
+              <div className="ill" role="group" aria-label="Illustration of a weekly worklist: four physicians shown by masked identifier and specialty, each with a tier, their own recent signal and a next step. Each next step opens the brief.">
                 <div className="ill-h"><b>This week's worklist</b><span className="synth">Illustration, synthetic data</span></div>
-                <div className="tiers"><span className="on">Strong 326</span><span>Possible 634</span><span>Weak 640</span></div>
+                <div className="tiers"><span>Strong <b>326</b></span><span>Possible <b>634</b></span><span>Weak <b>640</b></span></div>
                 <div className="wl">
                   <div className="r hd"><span>Physician</span><span>Tier</span><span>Their own signal this month</span><span>Next step</span></div>
-                  <div className="r"><div><code>1•••••774</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">Read the testing guide</span><span className="act">Send brief</span></div>
-                  <div className="r"><div><code>1•••••519</code><small>Neurology</small></div><span className="tier s">Strong</span><span className="sig">Asked the MSL about gene panels</span><span className="act">Send brief</span></div>
-                  <div className="r"><div><code>1•••••916</code><small>Nephrology</small></div><span className="tier s">Strong</span><span className="sig">Opened the testing email</span><span className="act">Send brief</span></div>
-                  <div className="r"><div><code>1•••••128</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">No recent signal</span><span className="act">Rep visit</span></div>
+                  <div className="r"><div><code>1•••••774</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">Read the testing guide</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: read the testing guide." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••519</code><small>Neurology</small></div><span className="tier s">Strong</span><span className="sig">Asked the MSL about gene panels</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: asked the MSL about gene panels." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••916</code><small>Nephrology</small></div><span className="tier s">Strong</span><span className="sig">Opened the testing email</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: opened the testing email." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••128</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">No recent signal</span><button type="button" className="act" data-brief data-why="Strong tier this week, with no recent signal of their own. A visit comes first." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Rep visit, with the approved guide">Rep visit</button></div>
                 </div>
                 <p className="ill-f">The tier comes from anonymous patients who fit the pattern. <b>1 physician in 10 is held back as a control group</b>, so the lift is measured.</p>
               </div>
@@ -100,15 +105,15 @@ export function CareSite() {
               </div>
             </div>
             <div className="case-ill">
-              <div className="ill" role="img" aria-label="Illustration of decision windows open this week: counts for first treatment, switch and next line, and four physicians shown by masked identifier with their window, tier and approved brief.">
+              <div className="ill" role="group" aria-label="Illustration of decision windows open this week: counts for first treatment, switch and next line, and four physicians shown by masked identifier with their window, tier and approved brief. Each brief can be opened.">
                 <div className="ill-h"><b>Decision windows open this week</b><span className="synth">Illustration, synthetic data</span></div>
                 <div className="wins"><div><b>118</b><span>First treatment</span></div><div><b>61</b><span>Switch</span></div><div><b>35</b><span>Next line</span></div></div>
                 <div className="wl win">
                   <div className="r hd"><span>Physician</span><span>Window</span><span>Tier</span><span>Approved brief</span></div>
-                  <div className="r"><div><code>1•••••645</code><small>Medical oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><span className="brief">Testing checklist</span></div>
-                  <div className="r"><div><code>1•••••731</code><small>Hematology-oncology</small></div><span className="when sw">Switch</span><span className="tier s">Strong</span><span className="brief">Approved tolerability data</span></div>
-                  <div className="r"><div><code>1•••••412</code><small>Hematology-oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><span className="brief">What to test before treating</span></div>
-                  <div className="r"><div><code>1•••••903</code><small>Medical oncology</small></div><span className="when sw">Switch</span><span className="tier p">Possible</span><span className="brief">Approved tolerability data</span></div>
+                  <div className="r"><div><code>1•••••645</code><small>Medical oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A first-treatment decision window is open this week." data-msg="What to test before treating." data-content="Testing checklist, approved version" data-channel="Email from the field team">Testing checklist</button></div>
+                  <div className="r"><div><code>1•••••731</code><small>Hematology-oncology</small></div><span className="when sw">Switch</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
+                  <div className="r"><div><code>1•••••412</code><small>Hematology-oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A first-treatment decision window is open this week." data-msg="Which tests to run before the first treatment." data-content="What to test before treating, approved version" data-channel="Email from the field team">What to test before treating</button></div>
+                  <div className="r"><div><code>1•••••903</code><small>Medical oncology</small></div><span className="when sw">Switch</span><span className="tier p">Possible</span><button type="button" className="brief" data-brief data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
                 </div>
                 <p className="ill-f">Sample figures. <b>A backtest on the brand's own past treatment starts</b> measures the real lead time before any outreach begins.</p>
               </div>
@@ -357,7 +362,7 @@ export function CareSite() {
               </div>
             </div>
             <div className="hw-vis">
-              <div className="ill" role="img" aria-label="Preview of an alert: a stalled refill on case C-10482, with the reason, the evidence, the owner and an approve button.">
+              <div className="ill" role="group" aria-label="Preview of an alert: a stalled refill on case C-10482, with the reason, the evidence and the owner. Two buttons approve the next step or hold it.">
                 <div className="ill-h"><b>Alert for patient services</b><span className="synth">Preview, synthetic data</span></div>
                 <div className="alert">
                   <h4>Refill stalled: a new prescription is needed</h4>
@@ -367,31 +372,32 @@ export function CareSite() {
                     <div><dt>Evidence</dt><dd>Care-team note of 21 May, pharmacy status record</dd></div>
                     <div><dt>Owner</dt><dd>Case manager</dd></div>
                   </dl>
-                  <div className="alert-b"><span>Approve the call to the office</span><span>Hold</span></div>
+                  <div className="alert-b" id="alertB"><button type="button" data-alert="ok" aria-pressed="false">Approve the call to the office</button><button type="button" data-alert="hold" aria-pressed="false">Hold</button></div>
                 </div>
-                <p className="ill-f"><b>Nothing is sent or done</b> until a person approves it.</p>
+                <p className="ill-f" id="alertSay" aria-live="polite"><b>Nothing is sent or done</b> until a person approves it.</p>
               </div>
             </div>
           </div>
 
           <div className="hw" id="how-4" role="tabpanel" aria-labelledby="how-t4">
             <div className="hw-text">
-              <p className="hw-k">Step 5 of 5 <span className="mark">In development</span></p>
+              <p className="hw-k">Step 5 of 5</p>
               <h3>Learn only from what can be checked.</h3>
-              <p>RLVK, reinforcement learning from verifiable knowledge, is our own method. A model is rewarded only for claims the evidence supports, and a confident error is penalized. We are starting with rare disease.</p>
+              <p>What is verified goes back into RLVK-1, our own pharma model. It is trained with RLVK, reinforcement learning from verifiable knowledge: the reward comes only from claims the evidence supports, and a confident error is penalized.</p>
               <ul className="ticks">
-                <li>Fine-tuned models, for the tasks where general models fall short</li>
+                <li>Fine-tuned for commercial biopharma</li>
                 <li>Expert review where no record can settle a claim</li>
+                <li>Live with customers, and still learning</li>
               </ul>
               <p className="fine src">Customer data trains no model for anyone else.</p>
               <div className="case-nav">
                 <button type="button" className="step-btn" data-list="how" data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
-                <a className="step-btn go" href="#run">Where it runs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                <a className="step-btn go" href="#model">See the model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
               </div>
             </div>
             <div className="hw-vis">
-              <div className="ill" role="img" aria-label="Diagram of the RLVK loop: evidence leads to an answer, the answer is checked against the record, and only a verified outcome rewards the model.">
-                <div className="ill-h"><b>The RLVK loop</b><span className="synth">Method, in development</span></div>
+              <div className="ill" role="img" aria-label="Diagram of the RLVK loop: evidence leads to an answer, the answer is checked against the record, and only a verified outcome rewards RLVK-1, our pharma model.">
+                <div className="ill-h"><b>The RLVK loop</b><span className="synth">How the model learns</span></div>
                 <div className="rl">
                   <svg viewBox="0 0 560 300" aria-hidden="true">
                     <path className="ar" d="M355,39 C420,39 471,70 471,119"/><path className="hd" d="M465,116 L477,116 L471,127 Z"/>
@@ -403,14 +409,14 @@ export function CareSite() {
                     <rect x="396" y="125" width="150" height="50" rx="14"/><text x="471" y="147">Answer</text><text className="s" x="471" y="164">a claim with its sources</text>
                     <rect x="205" y="236" width="150" height="50" rx="14"/><text x="280" y="258">Check</text><text className="s" x="280" y="275">against the record</text>
                     <rect className="vo" x="14" y="125" width="150" height="50" rx="14"/><text x="89" y="147">Verified outcome</text><text className="s" x="89" y="164">the only reward</text>
-                    <circle cx="280" cy="150" r="58"/><text className="w" x="280" y="147">Narrow model</text><text className="ws" x="280" y="165">in development</text>
+                    <circle cx="280" cy="150" r="58"/><text className="w" x="280" y="147">RLVK-1</text><text className="ws" x="280" y="165">our pharma model</text>
                   </svg>
                   <ol className="rl-list" aria-hidden="true">
                     <li><b>Evidence</b><span>records, notes, graph</span></li>
                     <li><b>Answer</b><span>a claim with its sources</span></li>
                     <li><b>Check</b><span>against the record</span></li>
                     <li className="vo"><b>Verified outcome</b><span>the only reward</span></li>
-                    <li className="nm"><b>Narrow model</b><span>in development</span></li>
+                    <li className="nm"><b>RLVK-1</b><span>our pharma model</span></li>
                   </ol>
                   <div className="rl-vs">
                     <div><small>The usual approach</small>Rewards the answers people approve of.</div>
@@ -422,7 +428,132 @@ export function CareSite() {
           </div>
           </div>
 
-          <p className="also">Our own training method: <b>RLVK</b>, reinforcement learning from verifiable knowledge. <span className="mark">In development</span> <button type="button" className="textlink" data-list="how" data-to="4">See the loop</button></p>
+          <p className="also">Our own pharma model: <b>RLVK-1</b>, trained with reinforcement learning from verifiable knowledge. <a className="textlink" href="#model">See the model</a></p>
+        </div>
+      </section>
+
+      <section className="soft model" id="model">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="label">The model</p>
+              <h2>RLVK-1, our own pharma model.</h2>
+              <p className="marks"><span className="mark ok">Live in customer programs</span><span className="mark">Still learning</span></p>
+            </div>
+            <p className="lede">Fine-tuned for commercial biopharma with RLVK, reinforcement learning from verifiable knowledge. It is built to read what a general model misses: who said it, which source decides and what is still open.</p>
+          </div>
+          <div className="pillars">
+            <div><b>Rewarded only for what can be checked.</b><span>RLVK is our own training method. The reward comes from claims the evidence supports, and a confident error is penalized.</span></div>
+            <div><b>Grounded in a knowledge graph.</b><span>More than 1M nodes supply the shorthand, the payers, the pharmacies and the process that a note leaves out.</span></div>
+            <div><b>An expert where no record can decide.</b><span>Some claims have no record to check them against. An expert reviews those.</span></div>
+            <div><b>Your data stays yours.</b><span>Customer data trains no model for anyone else. What RLVK-1 carries from one program to the next is method, not data.</span></div>
+          </div>
+
+          <div className="vs-h">
+            <div>
+              <h3>Three care-team notes, without it and with it</h3>
+              <p>Each is a corner case that changes what happens to a patient.</p>
+            </div>
+            <span className="hintline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10l9 3.6-3.8 1.5L13.6 19 10 10z"/><path d="M5.5 5.5l2 2M10 3.5V6M3.5 10H6"/></svg>Select a note</span>
+          </div>
+          <div className="bar-row">
+            <div className="seg" id="vsTabs" role="tablist" aria-label="Three care-team notes">
+              <button type="button" role="tab" id="vs-t0" aria-controls="vs-0" aria-selected="true"><i>1</i>A gap that reads as quitting</button>
+              <button type="button" role="tab" id="vs-t1" aria-controls="vs-1" aria-selected="false"><i>2</i>A reason the letter corrects</button>
+              <button type="button" role="tab" id="vs-t2" aria-controls="vs-2" aria-selected="false"><i>3</i>One line, eleven facts</button>
+            </div>
+          </div>
+
+          <div className="stack">
+          <div className="vs on" id="vs-0" role="tabpanel" aria-labelledby="vs-t0">
+            <div className="vs-note">
+              <div className="vs-note-h"><b>The care-team note</b><span className="synth">Illustration, synthetic data</span></div>
+              <p className="raw">Pt <mark className="x">off therapy</mark> since ~5/19 per mom - ran out, SP said no refills left, <mark>MD office never sent new rx</mark>. Family frustrated, <mark className="x">'ready to give up'</mark>. <mark>Not a d/c per MD - wants to restart ASAP</mark>.</p>
+              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
+            </div>
+            <div className="vs-cols">
+              <div className="vs-col without">
+                <p className="vs-k">Without it: a general model</p>
+                <p className="vs-read">Discontinued on 19 May.</p>
+                <ul>
+                  <li>Takes "off therapy" and "ready to give up" as the answer.</li>
+                  <li>Does not weigh who said it: the caregiver, or the prescriber.</li>
+                </ul>
+                <p className="vs-out"><span className="mark">Wrong</span>The patient is counted as lost.</p>
+              </div>
+              <div className="vs-col with">
+                <p className="vs-k">With RLVK-1 <span>Weighs who said it</span></p>
+                <p className="vs-read">A therapy gap, not a discontinuation. The prescriber wants to restart.</p>
+                <ul>
+                  <li>"Not a d/c per MD": the prescriber's word decides the status.</li>
+                  <li>"MD office never sent new rx": the next step sits with the prescriber's office.</li>
+                  <li>"SP said no refills left" is the caregiver repeating the pharmacy, so it is held until the pharmacy record confirms it.</li>
+                </ul>
+                <p className="vs-out"><span className="mark ok">Outcome</span>The office is asked for a new prescription, and the patient can restart.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="vs" id="vs-1" role="tabpanel" aria-labelledby="vs-t1">
+            <div className="vs-note">
+              <div className="vs-note-h"><b>Two notes, five days apart</b><span className="synth">Illustration, synthetic data</span></div>
+              <p className="raw"><small>25 Feb, nurse case manager</small>Spoke w/ payer re denial. <mark className="x">Reason given was step therapy not met</mark>, they want documentation of</p>
+              <p className="raw"><small>2 Mar, reimbursement specialist</small>Rcvd copy of denial ltr from MD ofc, <mark>dated 02/24</mark>. Text: 'Your request for [THERAPY] has been denied. <mark>Reason: quantity limit exceeded</mark>. You may request a <mark>peer-to-peer review within 14 calendar days</mark> of the date of this notice.'</p>
+              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
+            </div>
+            <div className="vs-cols">
+              <div className="vs-col without">
+                <p className="vs-k">Without it: a general model</p>
+                <p className="vs-read">Denied: step therapy not met.</p>
+                <ul>
+                  <li>Reads each note on its own, so the first reason stands.</li>
+                  <li>The first note stops in the middle of a sentence, and nothing flags it.</li>
+                </ul>
+                <p className="vs-out"><span className="mark">Wrong</span>The appeal answers the wrong reason.</p>
+              </div>
+              <div className="vs-col with">
+                <p className="vs-k">With RLVK-1 <span>Ranks a document above a spoken reason</span></p>
+                <p className="vs-read">Denied: quantity limit exceeded. The spoken reason is superseded.</p>
+                <ul>
+                  <li>A document outranks a spoken reason: the payer's own letter decides.</li>
+                  <li>The earlier reason is kept as superseded, so the days it cost stay visible.</li>
+                  <li>The letter is dated 24 Feb, so the 14-day window for a peer-to-peer review is already running.</li>
+                </ul>
+                <p className="vs-out"><span className="mark ok">Outcome</span>The letter of medical necessity answers the quantity limit, inside the window.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="vs" id="vs-2" role="tabpanel" aria-labelledby="vs-t2">
+            <div className="vs-note">
+              <div className="vs-note-h"><b>One line from a nurse case manager</b><span className="synth">Illustration, synthetic data</span></div>
+              <p className="raw"><mark className="x">PA apprvd</mark> thru 2/28/27 <mark>per payer rep</mark> (ref 7731942). copay $1,250/fill, ded not met. pt enrolled in copay prog 3/11, ID pending. Rx triaged to [SP-1] 3/11 - <mark>they need new rx w/ updated wt</mark>. <mark>ship date TBD</mark>. LVM for mom.</p>
+              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
+            </div>
+            <div className="vs-cols">
+              <div className="vs-col without">
+                <p className="vs-k">Without it: a general model</p>
+                <p className="vs-read">Authorization approved.</p>
+                <ul>
+                  <li>Finds the fact it was asked for.</li>
+                  <li>Returns three of the eleven facts in the line, and loses eight.</li>
+                </ul>
+                <p className="vs-out"><span className="mark">Incomplete</span>The next delay goes unseen. It took 8 of the 13 days that followed.</p>
+              </div>
+              <div className="vs-col with">
+                <p className="vs-k">With RLVK-1 <span>Keeps every fact, with its evidence</span></p>
+                <p className="vs-read">Approved, and the next blocker is already named.</p>
+                <ul>
+                  <li>Eleven facts, each with the words that support it.</li>
+                  <li>"they need new rx w/ updated wt": an open item, owned by the prescriber's office. Until it closes there is no ship date.</li>
+                  <li>"per payer rep": the end date is held until the approval letter arrives.</li>
+                </ul>
+                <p className="vs-out"><span className="mark ok">Outcome</span>The open item has an owner on day one.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+          <p className="fine vs-fine">Illustrations on synthetic notes. They show how the model is built to read a note, and are not a benchmark.</p>
         </div>
       </section>
 
@@ -434,45 +565,53 @@ export function CareSite() {
           </div>
           <div className="bar-row">
             <div className="seg dk" id="runTabs" role="tablist" aria-label="Where it runs">
-              <button type="button" role="tab" aria-controls="path" aria-selected="true" data-mode="cloud">Cloud</button>
-              <button type="button" role="tab" aria-controls="path" aria-selected="false" data-mode="box">In a box</button>
-              <button type="button" role="tab" aria-controls="path" aria-selected="false" data-mode="off">Disconnected</button>
-              <button type="button" role="tab" aria-controls="path" aria-selected="false" data-mode="cc">Confidential compute</button>
-              <button type="button" role="tab" aria-controls="path" aria-selected="false" data-mode="tre">Trusted research environment</button>
+              <button type="button" role="tab" aria-controls="map" aria-selected="true" data-mode="cloud">Cloud</button>
+              <button type="button" role="tab" aria-controls="map" aria-selected="false" data-mode="box">In a box</button>
+              <button type="button" role="tab" aria-controls="map" aria-selected="false" data-mode="off">Disconnected</button>
+              <button type="button" role="tab" aria-controls="map" aria-selected="false" data-mode="cc">Confidential compute</button>
+              <button type="button" role="tab" aria-controls="map" aria-selected="false" data-mode="tre">Trusted research environment</button>
             </div>
             <span className="hintline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10l9 3.6-3.8 1.5L13.6 19 10 10z"/><path d="M5.5 5.5l2 2M10 3.5V6M3.5 10H6"/></svg>Select where it runs</span>
           </div>
 
-          <div className="path" id="path" data-mode="cloud" role="img" aria-label="The path the data takes: your data is de-identified, Graffs.io analyzes it with the knowledge graph, and your teams receive tiers, dashboards, alerts and the evidence. Measured outcomes feed back. When the platform runs inside your environment, a boundary is drawn around the whole path.">
-            <div className="bound"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span id="boundName">Your environment</span></b><em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>No outside connection</em></div>
-            <div className="node">
+          <div className="say">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>
+            <p id="runSay" aria-live="polite">Cloud. <span>A managed service, run for you by Graffs.io, on Azure, AWS, Google Cloud or a private cloud.</span></p>
+          </div>
+
+          <div className="map" id="map" data-mode="cloud" data-at="cloud" role="group" aria-label="Where the platform runs: a picture of two places, the cloud and your environment. The Graffs.io box sits in one of them, depending on the option selected.">
+            <div className="zone cld"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>Cloud</b></div>
+            <div className="zone env"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20v-4h4v4"/></svg><span id="envName">Your environment</span></b></div>
+            <ul className="clouds l" aria-label="Clouds it runs on">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>Azure</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>AWS</li>
+            </ul>
+            <ul className="clouds r" aria-label="More clouds it runs on">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>Google Cloud</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/><rect x="9.7" y="12.3" width="4.6" height="3.4" rx=".8"/><path d="M10.7 12.3v-.8a1.3 1.3 0 0 1 2.6 0v.8"/></svg>Private cloud</li>
+            </ul>
+            <button type="button" className="dock b" data-go="cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg><b>Cloud</b><span>Run it here</span></button>
+            <div className="mnode src">
               <b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Your data</b>
               <ul><li>Pharmacy and hub records</li><li>Care-team notes</li><li>Claims and lab</li></ul>
             </div>
-            <div className="link"></div>
-            <div className="node">
-              <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>De-identify</b>
-              <ul><li>Patients become tokens</li><li>Small counts are masked</li></ul>
-            </div>
-            <div className="link"></div>
-            <div className="node gx">
-              <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 7.6l8-1.2M7.2 8.8l3.6 6.4M16.8 7.8l-3.6 7.4"/></svg>Graffs.io</b>
-              <ul><li>Knowledge graph</li><li>Evidence for each finding</li><li>Agents, with human approval</li></ul>
-              <p className="badge b-cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>Managed cloud</p>
-              <p className="badge b-cc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Protected while it is processed</p>
-            </div>
-            <div className="link"></div>
-            <div className="node">
+            <button type="button" className="dock a" data-go="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><b>In a box</b><span>Run it here</span></button>
+            <div className="mnode out">
               <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Your teams</b>
               <ul><li>A tier for each physician</li><li>Dashboards and alerts</li><li>The evidence behind each finding</li></ul>
             </div>
-            <div className="back"><span>Measured outcomes feed back</span></div>
+            <div className="gbox" id="gbox">
+              <p className="where"><svg className="i-cloud" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg><svg className="i-box" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><svg className="i-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><svg className="i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg className="i-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg><span id="boxTag">Managed cloud</span></p>
+              <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 7.6l8-1.2M7.2 8.8l3.6 6.4M16.8 7.8l-3.6 7.4"/></svg>Graffs.io</b>
+              <ul><li>Knowledge graph</li><li>Evidence for each finding</li><li>Agents, with human approval</li></ul>
+            </div>
+            <div className="conn in h" aria-hidden="true"><p>De-identify<i className="arrows dk"></i></p></div>
+            <div className="conn out h" aria-hidden="true"><p>Answers<i className="arrows dk"></i></p></div>
+            <div className="conn in v" aria-hidden="true"><p>De-identify<i className="arrows dk up"></i></p></div>
+            <div className="conn out v" aria-hidden="true"><p>Answers<i className="arrows dk down"></i></p></div>
+            <p className="midnote"><svg className="i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg className="i-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span id="midText">Your data stays in your environment</span></p>
           </div>
-
-          <div className="say">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>
-            <p id="runSay" aria-live="polite">Cloud. <span>A managed service, run for you by Graffs.io.</span></p>
-          </div>
+          <p className="map-leg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>De-identify: patients become tokens, and small counts are masked.</p>
         </div>
       </section>
 
@@ -483,7 +622,7 @@ export function CareSite() {
             <p className="lede">Patient data and physician data sit in two layers that are never joined. The same four rules hold in every example on this page.</p>
           </div>
           <div className="rules-g">
-            <div className="wall" role="img" aria-label="Illustration of two layers that are never joined. The patient layer holds anonymous patients in aggregate; the physician layer holds each physician's own signals by identifier. Only a tier crosses to the field worklist, which shows a physician, a tier and a next step.">
+            <div className="wall" role="group" aria-label="Illustration of two layers that are never joined. The patient layer holds anonymous patients in aggregate; the physician layer holds each physician's own signals by identifier. Only a tier crosses to the field worklist, which shows a physician, a tier and a next step.">
               <div className="wall-h"><b>Two layers, never joined</b><span className="synth">Illustration, synthetic data</span></div>
               <div className="lanes">
                 <div className="lane pat">
@@ -505,7 +644,7 @@ export function CareSite() {
               <div className="reach">
                 <div><code>1•••••774</code><small>Emergency medicine</small></div>
                 <span className="tier s">Strong</span>
-                <span className="act">Send brief</span>
+                <button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: read the testing guide." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button>
                 <p>The field sees a physician, a tier and a next step. Never a patient.</p>
               </div>
             </div>
@@ -558,6 +697,50 @@ export function CareSite() {
           <p className="fine">Message us opens your messaging app. On a computer without one, <button type="button" className="copy" id="copyNum" aria-live="polite">copy our number</button>.</p>
         </div>
       </section>
+
+      <dialog className="brief" id="brief" aria-labelledby="briefTitle">
+        <div className="brief-in">
+          <div className="brief-h">
+            <p className="brief-k">Brief <span className="synth">Preview, synthetic data</span></p>
+            <button type="button" className="brief-x" id="briefClose" aria-label="Close the brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <h3 id="briefTitle">Brief for <code id="bfId">1•••••774</code></h3>
+          <p className="brief-sub"><span id="bfSpec">Emergency medicine</span><span className="tier s" id="bfTier">Strong</span></p>
+          <div className="seg" id="briefTabs" role="tablist" aria-label="The brief, or the fields behind it">
+            <button type="button" role="tab" id="bf-t0" aria-controls="bf-0" aria-selected="true">Brief</button>
+            <button type="button" role="tab" id="bf-t1" aria-controls="bf-1" aria-selected="false">Schema</button>
+          </div>
+          <div className="stack bstack">
+            <div className="bf on" id="bf-0" role="tabpanel" aria-labelledby="bf-t0">
+              <dl className="bf-rows">
+                <div><dt>Why now</dt><dd id="bfWhy">Strong tier this week. Their own signal: read the testing guide.</dd></div>
+                <div><dt>What they hear</dt><dd id="bfMsg">What to look for and when to test.</dd></div>
+                <div><dt>Approved content</dt><dd id="bfContent">Testing guide, approved version</dd></div>
+                <div><dt>Channel</dt><dd id="bfChannel">Email from the field team</dd></div>
+                <div><dt>Never included</dt><dd>A patient, a count, or anything from a patient's record.</dd></div>
+              </dl>
+            </div>
+            <div className="bf" id="bf-1" role="tabpanel" aria-labelledby="bf-t1">
+              <dl className="schema">
+                <div><dt>physician</dt><dd>masked identifier</dd></div>
+                <div><dt>specialty</dt><dd>text</dd></div>
+                <div><dt>tier</dt><dd>Strong, Possible or Weak</dd></div>
+                <div><dt>trigger</dt><dd>the physician's own signal, or an open decision window</dd></div>
+                <div><dt>message</dt><dd>from approved content only</dd></div>
+                <div><dt>content</dt><dd>an approved piece, with its version</dd></div>
+                <div><dt>channel</dt><dd>email or rep visit</dd></div>
+                <div><dt>approved_by</dt><dd>a person, before anything is sent</dd></div>
+                <div className="no"><dt>patient</dt><dd>not a field</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p className="fine brief-n">Every brief has the same fields. Illustration: nothing is sent from this page.</p>
+          <div className="brief-f">
+            <p className="brief-st" aria-live="polite"><span className="mark" id="bfMark">Draft</span><span id="bfState">A person approves before it is sent.</span></p>
+            <div className="brief-b"><button type="button" className="step-btn go" id="bfApprove">Approve</button><button type="button" className="step-btn" id="bfDone">Close</button></div>
+          </div>
+        </div>
+      </dialog>
 
       <div className="foot">
         <div className="wrap">
