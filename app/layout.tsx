@@ -6,8 +6,9 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Graffs.io — Agentic Industry Intelligence',
-  description: 'An industry-native agentic intelligence platform that discovers data, organizes it, understands it — and acts on it.',
+  metadataBase: new URL('https://www.graffs.io'),
+  title: 'Graffs.io | Find the patients you are missing. Keep them on therapy.',
+  description: 'Graffs.io shows your brand which physicians to reach, what is holding up each new start and why refills stall. Every finding shows its evidence, patients stay anonymous, and it runs in the cloud, in your environment or disconnected.',
 }
 
 export default function RootLayout({

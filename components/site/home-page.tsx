@@ -1,39 +1,25 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { initCare } from "@/lib/care-init"
+import Link from "next/link"
+import { useCare } from "./use-care"
 
-// The healthcare page. Markup only: the styles are in app/healthcare/care.css
-// and the behaviour is in lib/care-init.js, which runs once after this is on screen.
-export function CareSite() {
-  const root = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (root.current) return initCare(root.current)
-  }, [])
+// The front page: what the platform does, in four examples along the patient journey.
+// Markup only: the styles are in app/(site)/site.css and the behaviour is in lib/care-init.js.
+export function HomePage() {
+  const root = useCare()
 
   return (
-    <div className="gxc" ref={root}>
-      <nav className="subnav" aria-label="Sections of this page">
-        <a href="#cases">Examples</a>
-        <a href="#proof">Proof</a>
-        <a href="#how">How it works</a>
-        <a href="#model">The model</a>
-        <a href="#run">Where it runs</a>
-        <a href="#trust">Rules</a>
-        <a href="#product">Product</a>
-        <a className="btn" href="#contact" data-message="">Contact us</a>
-      </nav>
+    <main id="top" ref={root}>
       <section className="hero">
         <div className="wrap">
-          <p className="pill"><i></i>For commercial biopharma teams</p>
+          <p className="pill"><i></i>For brand, patient services and market access teams</p>
           <h1><span>Find the patients you are missing.</span> <span>Keep them on therapy.</span></h1>
-          <p className="lede">Graffs.io shows a brand which physicians to reach, what is blocking a start and why refills stall. Every finding shows its evidence, and patients stay anonymous.</p>
+          <p className="lede">Graffs.io shows your brand which physicians to reach, what is holding up each new start and why refills stall. Every finding shows its evidence, and patients stay anonymous.</p>
           <div className="cta">
             <a className="btn" href="#contact" data-message="">Contact us</a>
             <a className="btn ghost" href="#cases">See four examples</a>
           </div>
-          <p className="hero-proof"><b>Four customers.</b> More than $20M in three-year savings identified at one of them, in one month. Built on our own pharma model. Runs in the cloud, in your environment or disconnected.</p>
+          <p className="hero-proof"><b>Four customers.</b> More than $20M in three-year savings identified at one of them, in one month. Built on RLVK-1, our own pharma model. Runs in the cloud, in your environment or disconnected.</p>
         </div>
       </section>
 
@@ -58,6 +44,7 @@ export function CareSite() {
           <div className="case on" id="case-0" role="tabpanel" aria-labelledby="stop-0">
             <div className="case-text">
               <p className="case-k">Patient Find <span className="mark">Preview</span> <span className="ctx">Rare disease</span></p>
+              <p className="case-for"><span><b>For</b>Brand and field teams</span><span><b>Metric</b>Time to diagnosis</span></p>
               <h3>Find the undiagnosed patient's physician.</h3>
               <p className="case-lead"><b>12.6 years</b>is the average delay from first symptoms to diagnosis in a study of adults with a rare metabolic disorder. The signs are scattered across specialties for years.</p>
               <dl className="case-rows">
@@ -77,10 +64,10 @@ export function CareSite() {
                 <div className="tiers"><span>Strong <b>326</b></span><span>Possible <b>634</b></span><span>Weak <b>640</b></span></div>
                 <div className="wl">
                   <div className="r hd"><span>Physician</span><span>Tier</span><span>Their own signal this month</span><span>Next step</span></div>
-                  <div className="r"><div><code>1•••••774</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">Read the testing guide</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: read the testing guide." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
-                  <div className="r"><div><code>1•••••519</code><small>Neurology</small></div><span className="tier s">Strong</span><span className="sig">Asked the MSL about gene panels</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: asked the MSL about gene panels." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
-                  <div className="r"><div><code>1•••••916</code><small>Nephrology</small></div><span className="tier s">Strong</span><span className="sig">Opened the testing email</span><button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: opened the testing email." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
-                  <div className="r"><div><code>1•••••128</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">No recent signal</span><button type="button" className="act" data-brief data-why="Strong tier this week, with no recent signal of their own. A visit comes first." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Rep visit, with the approved guide">Rep visit</button></div>
+                  <div className="r"><div><code>1•••••774</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">Read the testing guide</span><button type="button" className="act" data-brief="" data-why="Strong tier this week. Their own signal: read the testing guide." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••519</code><small>Neurology</small></div><span className="tier s">Strong</span><span className="sig">Asked the MSL about gene panels</span><button type="button" className="act" data-brief="" data-why="Strong tier this week. Their own signal: asked the MSL about gene panels." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••916</code><small>Nephrology</small></div><span className="tier s">Strong</span><span className="sig">Opened the testing email</span><button type="button" className="act" data-brief="" data-why="Strong tier this week. Their own signal: opened the testing email." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button></div>
+                  <div className="r"><div><code>1•••••128</code><small>Emergency medicine</small></div><span className="tier s">Strong</span><span className="sig">No recent signal</span><button type="button" className="act" data-brief="" data-why="Strong tier this week, with no recent signal of their own. A visit comes first." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Rep visit, with the approved guide">Rep visit</button></div>
                 </div>
                 <p className="ill-f">The tier comes from anonymous patients who fit the pattern. <b>1 physician in 10 is held back as a control group</b>, so the lift is measured.</p>
               </div>
@@ -90,6 +77,7 @@ export function CareSite() {
           <div className="case" id="case-1" role="tabpanel" aria-labelledby="stop-1">
             <div className="case-text">
               <p className="case-k">Patient Find <span className="mark">Preview</span> <span className="ctx">Oncology</span></p>
+              <p className="case-for"><span><b>For</b>Brand and field teams</span><span><b>Metric</b>New patient starts</span></p>
               <h3>Reach the physician before the treatment choice.</h3>
               <p className="case-lead"><b>6 to 8 months</b>is the usual lag before closed claims show a treatment start. A list built on them arrives after the choice is made.</p>
               <dl className="case-rows">
@@ -110,10 +98,10 @@ export function CareSite() {
                 <div className="wins"><div><b>118</b><span>First treatment</span></div><div><b>61</b><span>Switch</span></div><div><b>35</b><span>Next line</span></div></div>
                 <div className="wl win">
                   <div className="r hd"><span>Physician</span><span>Window</span><span>Tier</span><span>Approved brief</span></div>
-                  <div className="r"><div><code>1•••••645</code><small>Medical oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A first-treatment decision window is open this week." data-msg="What to test before treating." data-content="Testing checklist, approved version" data-channel="Email from the field team">Testing checklist</button></div>
-                  <div className="r"><div><code>1•••••731</code><small>Hematology-oncology</small></div><span className="when sw">Switch</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
-                  <div className="r"><div><code>1•••••412</code><small>Hematology-oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief data-why="A first-treatment decision window is open this week." data-msg="Which tests to run before the first treatment." data-content="What to test before treating, approved version" data-channel="Email from the field team">What to test before treating</button></div>
-                  <div className="r"><div><code>1•••••903</code><small>Medical oncology</small></div><span className="when sw">Switch</span><span className="tier p">Possible</span><button type="button" className="brief" data-brief data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
+                  <div className="r"><div><code>1•••••645</code><small>Medical oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief="" data-why="A first-treatment decision window is open this week." data-msg="What to test before treating." data-content="Testing checklist, approved version" data-channel="Email from the field team">Testing checklist</button></div>
+                  <div className="r"><div><code>1•••••731</code><small>Hematology-oncology</small></div><span className="when sw">Switch</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief="" data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
+                  <div className="r"><div><code>1•••••412</code><small>Hematology-oncology</small></div><span className="when">First treatment</span><span className="tier s">Strong</span><button type="button" className="brief" data-brief="" data-why="A first-treatment decision window is open this week." data-msg="Which tests to run before the first treatment." data-content="What to test before treating, approved version" data-channel="Email from the field team">What to test before treating</button></div>
+                  <div className="r"><div><code>1•••••903</code><small>Medical oncology</small></div><span className="when sw">Switch</span><span className="tier p">Possible</span><button type="button" className="brief" data-brief="" data-why="A switch decision window is open this week." data-msg="What the approved tolerability data shows." data-content="Tolerability data, approved version" data-channel="Email from the field team">Approved tolerability data</button></div>
                 </div>
                 <p className="ill-f">Sample figures. <b>A backtest on the brand's own past treatment starts</b> measures the real lead time before any outreach begins.</p>
               </div>
@@ -123,6 +111,7 @@ export function CareSite() {
           <div className="case" id="case-2" role="tabpanel" aria-labelledby="stop-2">
             <div className="case-text">
               <p className="case-k">Market Access Intelligence</p>
+              <p className="case-for"><span><b>For</b>Market access and patient services</span><span><b>Metric</b>Time to first shipment</span></p>
               <h3>See what blocks a new start.</h3>
               <p className="case-lead">Between the referral and the first shipment a start can stall at any step. Graffs.io shows where starts are held up, payer by payer and step by step.</p>
               <dl className="case-rows">
@@ -158,6 +147,7 @@ export function CareSite() {
           <div className="case" id="case-3" role="tabpanel" aria-labelledby="stop-3">
             <div className="case-text">
               <p className="case-k">Adherence Intelligence</p>
+              <p className="case-for"><span><b>For</b>Patient services</span><span><b>Metric</b>Persistence</span></p>
               <h3>See why refills stall.</h3>
               <p className="case-lead">At one US rare-disease biopharma it looked as if patients were quitting therapy. Their refills were stalling, for three fixable reasons.</p>
               <div className="causes"><span>Shipment delays</span><span>Payer-specific denials</span><span>Handoffs nobody owned</span></div>
@@ -392,7 +382,7 @@ export function CareSite() {
               <p className="fine src">Customer data trains no model for anyone else.</p>
               <div className="case-nav">
                 <button type="button" className="step-btn" data-list="how" data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
-                <a className="step-btn go" href="#model">See the model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                <Link className="step-btn go" href="/model">See the model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></Link>
               </div>
             </div>
             <div className="hw-vis">
@@ -427,8 +417,6 @@ export function CareSite() {
             </div>
           </div>
           </div>
-
-          <p className="also">Our own pharma model: <b>RLVK-1</b>, trained with reinforcement learning from verifiable knowledge. <a className="textlink" href="#model">See the model</a></p>
         </div>
       </section>
 
@@ -437,123 +425,44 @@ export function CareSite() {
           <div className="head">
             <div>
               <p className="label">The model</p>
-              <h2>RLVK-1, our own pharma model.</h2>
+              <h2>Built on RLVK-1, our own pharma model.</h2>
               <p className="marks"><span className="mark ok">Live in customer programs</span><span className="mark">Still learning</span></p>
             </div>
-            <p className="lede">Fine-tuned for commercial biopharma with RLVK, reinforcement learning from verifiable knowledge. It is built to read what a general model misses: who said it, which source decides and what is still open.</p>
+            <p className="lede">Fine-tuned for commercial biopharma, and rewarded only for claims the evidence supports. It is built to read what a general model misses: who said it, which source decides and what is still open.</p>
           </div>
-          <div className="pillars">
-            <div><b>Rewarded only for what can be checked.</b><span>RLVK is our own training method. The reward comes from claims the evidence supports, and a confident error is penalized.</span></div>
-            <div><b>Grounded in a knowledge graph.</b><span>More than 1M nodes supply the shorthand, the payers, the pharmacies and the process that a note leaves out.</span></div>
-            <div><b>An expert where no record can decide.</b><span>Some claims have no record to check them against. An expert reviews those.</span></div>
-            <div><b>Your data stays yours.</b><span>Customer data trains no model for anyone else. What RLVK-1 carries from one program to the next is method, not data.</span></div>
-          </div>
-
-          <div className="vs-h">
-            <div>
-              <h3>Three care-team notes, without it and with it</h3>
-              <p>Each is a corner case that changes what happens to a patient.</p>
-            </div>
-            <span className="hintline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10l9 3.6-3.8 1.5L13.6 19 10 10z"/><path d="M5.5 5.5l2 2M10 3.5V6M3.5 10H6"/></svg>Select a note</span>
-          </div>
-          <div className="bar-row">
-            <div className="seg" id="vsTabs" role="tablist" aria-label="Three care-team notes">
-              <button type="button" role="tab" id="vs-t0" aria-controls="vs-0" aria-selected="true"><i>1</i>A gap that reads as quitting</button>
-              <button type="button" role="tab" id="vs-t1" aria-controls="vs-1" aria-selected="false"><i>2</i>A reason the letter corrects</button>
-              <button type="button" role="tab" id="vs-t2" aria-controls="vs-2" aria-selected="false"><i>3</i>One line, eleven facts</button>
-            </div>
-          </div>
-
-          <div className="stack">
-          <div className="vs on" id="vs-0" role="tabpanel" aria-labelledby="vs-t0">
-            <div className="vs-note">
-              <div className="vs-note-h"><b>The care-team note</b><span className="synth">Illustration, synthetic data</span></div>
-              <p className="raw">Pt <mark className="x">off therapy</mark> since ~5/19 per mom - ran out, SP said no refills left, <mark>MD office never sent new rx</mark>. Family frustrated, <mark className="x">'ready to give up'</mark>. <mark>Not a d/c per MD - wants to restart ASAP</mark>.</p>
-              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
-            </div>
-            <div className="vs-cols">
-              <div className="vs-col without">
-                <p className="vs-k">Without it: a general model</p>
-                <p className="vs-read">Discontinued on 19 May.</p>
-                <ul>
-                  <li>Takes "off therapy" and "ready to give up" as the answer.</li>
-                  <li>Does not weigh who said it: the caregiver, or the prescriber.</li>
-                </ul>
-                <p className="vs-out"><span className="mark">Wrong</span>The patient is counted as lost.</p>
+          <div className="vs">
+                <div className="vs-note">
+                  <div className="vs-note-h"><b>The care-team note</b><span className="synth">Illustration, synthetic data</span></div>
+                  <p className="raw">Pt <mark className="x">off therapy</mark> since ~5/19 per mom - ran out, SP said no refills left, <mark>MD office never sent new rx</mark>. Family frustrated, <mark className="x">'ready to give up'</mark>. <mark>Not a d/c per MD - wants to restart ASAP</mark>.</p>
+                  <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
+                </div>
+                <div className="vs-cols">
+                  <div className="vs-col without">
+                    <p className="vs-k">Without it: a general model</p>
+                    <p className="vs-read">Discontinued on 19 May.</p>
+                    <ul>
+                      <li>Takes "off therapy" and "ready to give up" as the answer.</li>
+                      <li>Does not weigh who said it: the caregiver, or the prescriber.</li>
+                    </ul>
+                    <p className="vs-out"><span className="mark">Wrong</span>The patient is counted as lost.</p>
+                  </div>
+                  <div className="vs-col with">
+                    <p className="vs-k">With RLVK-1 <span>Weighs who said it</span></p>
+                    <p className="vs-read">A therapy gap, not a discontinuation. The prescriber wants to restart.</p>
+                    <ul>
+                      <li>"Not a d/c per MD": the prescriber's word decides the status.</li>
+                      <li>"MD office never sent new rx": the next step sits with the prescriber's office.</li>
+                      <li>"SP said no refills left" is the caregiver repeating the pharmacy, so it is held until the pharmacy record confirms it.</li>
+                    </ul>
+                    <p className="vs-out"><span className="mark ok">Outcome</span>The office is asked for a new prescription, and the patient can restart.</p>
+                  </div>
+                </div>
               </div>
-              <div className="vs-col with">
-                <p className="vs-k">With RLVK-1 <span>Weighs who said it</span></p>
-                <p className="vs-read">A therapy gap, not a discontinuation. The prescriber wants to restart.</p>
-                <ul>
-                  <li>"Not a d/c per MD": the prescriber's word decides the status.</li>
-                  <li>"MD office never sent new rx": the next step sits with the prescriber's office.</li>
-                  <li>"SP said no refills left" is the caregiver repeating the pharmacy, so it is held until the pharmacy record confirms it.</li>
-                </ul>
-                <p className="vs-out"><span className="mark ok">Outcome</span>The office is asked for a new prescription, and the patient can restart.</p>
-              </div>
-            </div>
+          <div className="more">
+            <Link className="step-btn go" href="/model">See the model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></Link>
+            <span>How it is fine-tuned, what it knows, and two more notes.</span>
           </div>
-
-          <div className="vs" id="vs-1" role="tabpanel" aria-labelledby="vs-t1">
-            <div className="vs-note">
-              <div className="vs-note-h"><b>Two notes, five days apart</b><span className="synth">Illustration, synthetic data</span></div>
-              <p className="raw"><small>25 Feb, nurse case manager</small>Spoke w/ payer re denial. <mark className="x">Reason given was step therapy not met</mark>, they want documentation of</p>
-              <p className="raw"><small>2 Mar, reimbursement specialist</small>Rcvd copy of denial ltr from MD ofc, <mark>dated 02/24</mark>. Text: 'Your request for [THERAPY] has been denied. <mark>Reason: quantity limit exceeded</mark>. You may request a <mark>peer-to-peer review within 14 calendar days</mark> of the date of this notice.'</p>
-              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
-            </div>
-            <div className="vs-cols">
-              <div className="vs-col without">
-                <p className="vs-k">Without it: a general model</p>
-                <p className="vs-read">Denied: step therapy not met.</p>
-                <ul>
-                  <li>Reads each note on its own, so the first reason stands.</li>
-                  <li>The first note stops in the middle of a sentence, and nothing flags it.</li>
-                </ul>
-                <p className="vs-out"><span className="mark">Wrong</span>The appeal answers the wrong reason.</p>
-              </div>
-              <div className="vs-col with">
-                <p className="vs-k">With RLVK-1 <span>Ranks a document above a spoken reason</span></p>
-                <p className="vs-read">Denied: quantity limit exceeded. The spoken reason is superseded.</p>
-                <ul>
-                  <li>A document outranks a spoken reason: the payer's own letter decides.</li>
-                  <li>The earlier reason is kept as superseded, so the days it cost stay visible.</li>
-                  <li>The letter is dated 24 Feb, so the 14-day window for a peer-to-peer review is already running.</li>
-                </ul>
-                <p className="vs-out"><span className="mark ok">Outcome</span>The letter of medical necessity answers the quantity limit, inside the window.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="vs" id="vs-2" role="tabpanel" aria-labelledby="vs-t2">
-            <div className="vs-note">
-              <div className="vs-note-h"><b>One line from a nurse case manager</b><span className="synth">Illustration, synthetic data</span></div>
-              <p className="raw"><mark className="x">PA apprvd</mark> thru 2/28/27 <mark>per payer rep</mark> (ref 7731942). copay $1,250/fill, ded not met. pt enrolled in copay prog 3/11, ID pending. Rx triaged to [SP-1] 3/11 - <mark>they need new rx w/ updated wt</mark>. <mark>ship date TBD</mark>. LVM for mom.</p>
-              <p className="vs-key"><span><i className="x"></i>What a general reading leans on</span><span><i></i>What RLVK-1 reads</span></p>
-            </div>
-            <div className="vs-cols">
-              <div className="vs-col without">
-                <p className="vs-k">Without it: a general model</p>
-                <p className="vs-read">Authorization approved.</p>
-                <ul>
-                  <li>Finds the fact it was asked for.</li>
-                  <li>Returns three of the eleven facts in the line, and loses eight.</li>
-                </ul>
-                <p className="vs-out"><span className="mark">Incomplete</span>The next delay goes unseen. It took 8 of the 13 days that followed.</p>
-              </div>
-              <div className="vs-col with">
-                <p className="vs-k">With RLVK-1 <span>Keeps every fact, with its evidence</span></p>
-                <p className="vs-read">Approved, and the next blocker is already named.</p>
-                <ul>
-                  <li>Eleven facts, each with the words that support it.</li>
-                  <li>"they need new rx w/ updated wt": an open item, owned by the prescriber's office. Until it closes there is no ship date.</li>
-                  <li>"per payer rep": the end date is held until the approval letter arrives.</li>
-                </ul>
-                <p className="vs-out"><span className="mark ok">Outcome</span>The open item has an owner on day one.</p>
-              </div>
-            </div>
-          </div>
-          </div>
-          <p className="fine vs-fine">Illustrations on synthetic notes. They show how the model is built to read a note, and are not a benchmark.</p>
+          <p className="fine vs-fine">Illustration on a synthetic note. It shows how the model is built to read a note, and is not a benchmark.</p>
         </div>
       </section>
 
@@ -612,48 +521,14 @@ export function CareSite() {
             <p className="midnote"><svg className="i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg className="i-off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span id="midText">Your data stays in your environment</span></p>
           </div>
           <p className="map-leg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>De-identify: patients become tokens, and small counts are masked.</p>
-        </div>
-      </section>
-
-      <section id="trust">
-        <div className="wrap">
-          <div className="head">
-            <div><p className="label">Rules</p><h2>Rules for regulated work.</h2></div>
-            <p className="lede">Patient data and physician data sit in two layers that are never joined. The same four rules hold in every example on this page.</p>
-          </div>
-          <div className="rules-g">
-            <div className="wall" role="group" aria-label="Illustration of two layers that are never joined. The patient layer holds anonymous patients in aggregate; the physician layer holds each physician's own signals by identifier. Only a tier crosses to the field worklist, which shows a physician, a tier and a next step.">
-              <div className="wall-h"><b>Two layers, never joined</b><span className="synth">Illustration, synthetic data</span></div>
-              <div className="lanes">
-                <div className="lane pat">
-                  <div className="lane-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Patient layer</div>
-                  <span>Anonymous, in aggregate</span>
-                  <ul><li>Patients who fit the pattern, as tokens</li><li>A count for each physician</li><li>Counts under 11 are never shown</li></ul>
-                </div>
-                <div className="never"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Never joined</span></div>
-                <div className="lane hcp">
-                  <div className="lane-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Physician layer</div>
-                  <span>By identifier</span>
-                  <ul><li>Read the testing guide</li><li>Asked the MSL about gene panels</li><li>Opened the testing email</li></ul>
-                </div>
-              </div>
-              <div className="down">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>A tier, in aggregate</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Their own signals</span>
-              </div>
-              <div className="reach">
-                <div><code>1•••••774</code><small>Emergency medicine</small></div>
-                <span className="tier s">Strong</span>
-                <button type="button" className="act" data-brief data-why="Strong tier this week. Their own signal: read the testing guide." data-msg="What to look for and when to test." data-content="Testing guide, approved version" data-channel="Email from the field team">Send brief</button>
-                <p>The field sees a physician, a tier and a next step. Never a patient.</p>
-              </div>
-            </div>
-            <div className="rules">
-              <div><b>Patients are never targeted.</b><span>Records are tokenized and patients are never contacted. Physicians hear what to look for, never which patient.</span></div>
-              <div><b>Only a tier reaches the field.</b><span>A count for each physician crosses to the commercial side, shown as a tier. Counts under 11 are never shown.</span></div>
-              <div><b>Your rules decide the next step.</b><span>Each company sets the next action and the approved content. A person approves before anything is done.</span></div>
-              <div><b>Customer data trains no model for anyone else.</b><span>What carries from one program to the next is method, not data.</span></div>
-            </div>
+          <div className="trustline">
+            <ul>
+              <li>Patients are never targeted</li>
+              <li>Only a tier reaches the field</li>
+              <li>A person approves</li>
+              <li>Your data trains no one else's model</li>
+            </ul>
+            <Link className="step-btn" href="/security">See security<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></Link>
           </div>
         </div>
       </section>
@@ -697,7 +572,6 @@ export function CareSite() {
           <p className="fine">Message us opens your messaging app. On a computer without one, <button type="button" className="copy" id="copyNum" aria-live="polite">copy our number</button>.</p>
         </div>
       </section>
-
       <dialog className="brief" id="brief" aria-labelledby="briefTitle">
         <div className="brief-in">
           <div className="brief-h">
@@ -741,16 +615,6 @@ export function CareSite() {
           </div>
         </div>
       </dialog>
-
-      <div className="foot">
-        <div className="wrap">
-          <p>Illustrations on this page use synthetic data, and product screens show sample data. No patient, customer or product is shown.</p>
-        </div>
-      </div>
-      {/* without scripts the tabs cannot switch, so every panel is shown, one under the other */}
-      <noscript>
-        <style>{".gxc .stack{display:block}.gxc .stack>*{display:grid;visibility:visible}.gxc .stack>*+*{margin-top:16px}.gxc .stay.wait .stay-raw mark{background:#A6ECCB}.gxc .stay.wait .stay-a{opacity:1}"}</style>
-      </noscript>
-    </div>
+    </main>
   )
 }
