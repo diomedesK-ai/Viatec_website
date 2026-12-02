@@ -29,11 +29,11 @@ export function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [keynoteOpen, setKeynoteOpen] = useState(false)
-  const isHealthcare = pathname.startsWith("/healthcare")
+  const isHealthcare = !pathname.startsWith("/industry")
 
   const navItems = [
-    { href: "/", label: "Graffs for Industry 4.0", active: pathname === "/" },
-    { href: "/healthcare", label: "Graffs for Healthcare", active: isHealthcare },
+    { href: "/industry", label: "Graffs for Industry 4.0", active: !isHealthcare },
+    { href: "/", label: "Graffs for Healthcare", active: isHealthcare },
   ]
 
   return (
