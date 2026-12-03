@@ -53,11 +53,11 @@ export function AboutPage() {
       <section className="tight" id="next">
         <div className="wrap">
           <div className="res three">
-            <Link className="res-card" href="/">
-              <span className="res-k">Platform</span>
-              <h2>Four examples along the patient journey</h2>
-              <p>Find, reach, start and stay, each with its evidence.</p>
-              <span className="res-m">See the platform<i className="arrows"></i></span>
+            <Link className="res-card" href="/solutions">
+              <span className="res-k">Solutions</span>
+              <h2>Three solutions along the patient journey</h2>
+              <p>Patient Find, Market Access Intelligence and Adherence Intelligence.</p>
+              <span className="res-m">See the solutions<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/model">
               <span className="res-k">Model</span>

@@ -5,21 +5,23 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
 const PAGES = [
-  { href: "/", label: "Platform" },
+  { href: "/platform", label: "Platform" },
+  { href: "/solutions", label: "Solutions" },
   { href: "/model", label: "Model" },
   { href: "/security", label: "Security" },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
 ]
 
-// The navigation of the site: five pages and a contact button. On small screens the pages fold into a menu.
+// The navigation of the site: six pages and a contact button. The wordmark leads to the front page.
+// On small screens the pages fold into a menu.
 export function SiteNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState(false)
   const bar = useRef<HTMLElement>(null)
 
-  const isOn = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"))
+  const isOn = (href: string) => pathname === href || pathname.startsWith(href + "/")
 
   // the menu closes when the page changes
   useEffect(() => {

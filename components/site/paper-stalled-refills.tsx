@@ -117,11 +117,11 @@ export function StalledRefillsPaper() {
       <section className="tight" id="more">
         <div className="wrap">
           <div className="res two">
-            <Link className="res-card" href="/">
-              <span className="res-k">Platform</span>
-              <h2>See why refills stall</h2>
-              <p>The same finding as one of four examples along the patient journey.</p>
-              <span className="res-m">See the platform<i className="arrows"></i></span>
+            <Link className="res-card" href="/solutions/adherence-intelligence">
+              <span className="res-k">Solution</span>
+              <h2>Adherence Intelligence</h2>
+              <p>The solution behind this finding: why refills stall, read from the care-team notes.</p>
+              <span className="res-m">See the solution<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/resources/what-a-care-team-note-says">
               <span className="res-k">Field notes</span>
