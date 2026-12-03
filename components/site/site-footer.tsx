@@ -16,6 +16,7 @@ export function SiteFooter() {
               <Link href="/solutions/patient-find">Patient Find</Link>
               <Link href="/solutions/market-access-intelligence">Market Access Intelligence</Link>
               <Link href="/solutions/adherence-intelligence">Adherence Intelligence</Link>
+              <Link href="/solutions/notes-intelligence">Notes Intelligence</Link>
               <Link href="/solutions">All solutions</Link>
             </div>
             <div>

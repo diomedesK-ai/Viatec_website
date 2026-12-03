@@ -196,7 +196,7 @@ export function HomePage() {
 
           </div>
 
-          <p className="also">Also on the platform: <b>Patient Recruitment</b>, clinical-trial analytics. <span className="mark">Pilot</span></p>
+          <p className="also">Behind every stage: <Link href="/solutions/notes-intelligence">Notes Intelligence</Link> reads the care-team notes. Also on the platform: <b>Patient Recruitment</b>, clinical-trial analytics. <span className="mark">Pilot</span></p>
         </div>
       </section>
 

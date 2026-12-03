@@ -125,11 +125,11 @@ export function CareTeamNotesPaper() {
       <section className="tight" id="more">
         <div className="wrap">
           <div className="res two">
-            <Link className="res-card" href="/model">
-              <span className="res-k">Model</span>
-              <h2>RLVK-1, our own pharma model</h2>
-              <p>How it is fine-tuned, and what it is rewarded for.</p>
-              <span className="res-m">See the model<i className="arrows"></i></span>
+            <Link className="res-card" href="/solutions/notes-intelligence">
+              <span className="res-k">Solution</span>
+              <h2>Notes Intelligence</h2>
+              <p>The solution that reads the notes, with the records they refer to.</p>
+              <span className="res-m">See the solution<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/resources/the-refill-that-looked-like-quitting">
               <span className="res-k">Case study</span>

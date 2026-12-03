@@ -55,8 +55,8 @@ export function AboutPage() {
           <div className="res three">
             <Link className="res-card" href="/solutions">
               <span className="res-k">Solutions</span>
-              <h2>Three solutions along the patient journey</h2>
-              <p>Patient Find, Market Access Intelligence and Adherence Intelligence.</p>
+              <h2>Four solutions for the patient journey</h2>
+              <p>Patient Find, Market Access Intelligence, Adherence Intelligence and Notes Intelligence.</p>
               <span className="res-m">See the solutions<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/model">
