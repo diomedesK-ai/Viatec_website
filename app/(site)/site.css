@@ -199,6 +199,8 @@
   .case-ill{background:linear-gradient(160deg,#EEF5F0,#E4EEE8);padding:clamp(18px,2.6vw,36px);display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(6,6,6,.07)}
   .also{margin-top:16px;font-size:15px;color:var(--graphite)}
   .also b{font-weight:600;color:var(--ink)}
+  .also a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(6,6,6,.3);text-underline-offset:3px}
+  .also a:hover{text-decoration-color:currentColor}
   .also .mark{margin-left:6px;vertical-align:1px}
   .textlink{border:0;background:none;padding:0;margin-left:8px;font:inherit;font-weight:600;color:var(--green-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .textlink:hover{color:var(--ink)}
@@ -805,25 +807,30 @@
   .stack>.team.on{animation:gx-fade .3s ease both}
 
   /* ---------- solutions: the three cards, the scenarios, an example shown on its own ---------- */
-  .sol .res-card{min-height:310px}
+  .sol .res-card{min-height:0}
+  .sol .res-card h2{max-width:none}
   .sol-k{display:flex;align-items:center;gap:8px}
   .res-card .case-for{flex-direction:column;gap:3px;margin:2px 0 0}
   .scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .scn article{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.07)}
   .scn article[hidden]{display:none}
+  .scn.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   section:not(.soft) .scn article{background:var(--mist)}
   .scn-k{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px;font-size:13px;font-weight:600;color:var(--green-ink)}
   .scn-k .ctx{margin-left:6px;font-weight:500;color:var(--graphite)}
   .scn h3{font-size:19.5px;letter-spacing:-.025em;line-height:1.2}
-  .scn article>p:last-child{font-size:15px;line-height:1.45;color:var(--graphite)}
+  .scn article>h3+p{font-size:15px;line-height:1.45;color:var(--graphite)}
+  .scn-m{margin-top:4px}
   .scn-n{font-size:14px;font-weight:600;color:var(--graphite);font-variant-numeric:tabular-nums}
   .case-k a,.scn-k a{color:inherit;text-decoration:underline;text-decoration-color:rgba(15,97,67,.35);text-underline-offset:3px}
   .case-k a:hover,.scn-k a:hover{text-decoration-color:currentColor}
   .phero .case-for{margin:18px 0 0;font-size:14.5px}
   .solo-fig{max-width:780px}
-  .anon-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3.6vw,52px);align-items:center}
+  .anon-g,.fig-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3.6vw,52px);align-items:center}
   .anon-g .lede{margin-bottom:20px}
-  .anon-g .ticks{margin:0}
+  .anon-g .ticks,.fig-g .ticks{margin:0}
+  .fig-g{align-items:start}
+  .fig-g .xf{margin:0}
   .more-line{margin-top:20px;font-size:15.5px;font-weight:600}
   .more-line a{color:var(--green-ink);text-underline-offset:3px}
   .soft .two>div{background:#fff}
@@ -1168,12 +1175,12 @@
     .nums div:nth-child(3){padding-left:0;border-left:0}
     .nums div:nth-child(n+3){margin-top:18px;border-top:1px solid var(--line)}
     .team{grid-template-columns:minmax(0,1fr)}
-    .anon-g{grid-template-columns:minmax(0,1fr)}
+    .anon-g,.fig-g{grid-template-columns:minmax(0,1fr)}
     .scn{grid-template-columns:repeat(2,minmax(0,1fr))}
     .sol .res-card{min-height:0}
   }
   @media (max-width:700px){
-    .scn{grid-template-columns:minmax(0,1fr)}
+    .scn,.scn.four{grid-template-columns:minmax(0,1fr)}
     .nums div{padding-right:14px}
     .nums div+div{padding-left:14px}
     .nums div:nth-child(3){padding-left:0}

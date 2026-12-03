@@ -180,10 +180,10 @@ export function AdherencePage() {
               <p>How one rare-disease program found more than $20M in three-year savings in a month.</p>
               <span className="res-m">3 minute read<i className="arrows"></i></span>
             </Link>
-            <Link className="res-card" href="/solutions/market-access-intelligence">
-              <span className="res-k">Start</span>
-              <h2>Market Access Intelligence</h2>
-              <p>What is holding up each new start, payer by payer and step by step.</p>
+            <Link className="res-card" href="/solutions/notes-intelligence">
+              <span className="res-k">Every stage</span>
+              <h2>Notes Intelligence</h2>
+              <p>How the care-team notes are read: who said it, which source decides and what is still open.</p>
               <span className="res-m">See the solution<i className="arrows"></i></span>
             </Link>
           </div>

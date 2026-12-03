@@ -134,11 +134,11 @@ export function MarketAccessPage() {
               <p>Why refills stall, read from the care-team notes.</p>
               <span className="res-m">See the solution<i className="arrows"></i></span>
             </Link>
-            <Link className="res-card" href="/resources/what-a-care-team-note-says">
-              <span className="res-k">Field notes</span>
-              <h2>What a care-team note really says</h2>
-              <p>Three notes that are easy to read wrong, including a denial the letter corrects.</p>
-              <span className="res-m">4 minute read<i className="arrows"></i></span>
+            <Link className="res-card" href="/solutions/notes-intelligence">
+              <span className="res-k">Every stage</span>
+              <h2>Notes Intelligence</h2>
+              <p>How the care-team notes are read, including a denial reason the letter corrects.</p>
+              <span className="res-m">See the solution<i className="arrows"></i></span>
             </Link>
           </div>
         </div>

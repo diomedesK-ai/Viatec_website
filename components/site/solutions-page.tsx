@@ -13,15 +13,25 @@ export function SolutionsPage() {
       <section className="phero">
         <div className="wrap">
           <p className="label">Solutions</p>
-          <h1>Three solutions along the patient journey.</h1>
-          <p className="lede">Each one answers a question a commercial team asks every week, and shows the evidence behind the answer.</p>
+          <h1>Four solutions for the patient journey.</h1>
+          <p className="lede">Three follow the journey: find and reach, start, stay. The fourth reads the care-team notes behind all of them. Each one shows the evidence behind its answer.</p>
         </div>
       </section>
 
       <section className="tight" id="list">
         <div className="wrap">
-          <div className="res three sol">
+          <div className="res sol">
             <Link className="res-card" href="/solutions/patient-find">
+              <span className="res-art" aria-hidden="true">
+                <svg viewBox="0 0 320 132">
+                  <rect className="bx" x="24" y="14" width="272" height="104" rx="14"/>
+                  <path className="ink-l" d="M44 38h44"/><circle className="dot" cx="148" cy="38" r="5"/><path className="bar" d="M161 38h34"/><rect className="pill" x="226" y="27" width="54" height="22" rx="11"/><path className="bar" d="M240 38h26"/>
+                  <path className="rule" d="M40 52h240"/>
+                  <path className="ink-l" d="M44 66h36"/><circle className="dot" cx="148" cy="66" r="5"/><path className="bar" d="M161 66h34"/><rect className="ink" x="226" y="55" width="54" height="22" rx="11"/>
+                  <path className="rule" d="M40 80h240"/>
+                  <path className="ink-l" d="M44 94h48"/><circle className="rng g" cx="148" cy="94" r="5"/><path className="bar" d="M161 94h26"/><rect className="pill" x="226" y="83" width="54" height="22" rx="11"/><path className="bar" d="M240 94h26"/>
+                </svg>
+              </span>
               <span className="sol-k"><span className="res-k">Find and reach</span><span className="mark">Preview</span></span>
               <h2>Patient Find</h2>
               <p>Which physicians should we reach, and why now? A tier for each physician, from anonymous patients who fit the pattern.</p>
@@ -29,6 +39,13 @@ export function SolutionsPage() {
               <span className="res-m">See Patient Find<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/solutions/market-access-intelligence">
+              <span className="res-art" aria-hidden="true">
+                <svg viewBox="0 0 320 132">
+                  <path className="rule" d="M36 110h248"/>
+                  <rect className="dot" x="50" y="30" width="28" height="80" rx="8"/><rect className="tk" x="98" y="38" width="28" height="72" rx="8"/><rect className="tk" x="146" y="44" width="28" height="66" rx="8"/><rect className="tk" x="194" y="64" width="28" height="46" rx="8"/><rect className="dot" x="242" y="70" width="28" height="40" rx="8"/>
+                  <rect className="ink" x="167" y="20" width="34" height="16" rx="8"/><path className="dash" d="M184 38v20"/>
+                </svg>
+              </span>
               <span className="sol-k"><span className="res-k">Start</span></span>
               <h2>Market Access Intelligence</h2>
               <p>What is holding up each new start? Every step from referral to first shipment, payer by payer.</p>
@@ -36,11 +53,37 @@ export function SolutionsPage() {
               <span className="res-m">See Market Access Intelligence<i className="arrows"></i></span>
             </Link>
             <Link className="res-card" href="/solutions/adherence-intelligence">
+              <span className="res-art" aria-hidden="true">
+                <svg viewBox="0 0 320 132">
+                  <rect className="bx" x="24" y="20" width="118" height="92" rx="12"/>
+                  <path className="bar" d="M40 42h42M40 66h42M40 90h42"/><circle className="dot" cx="120" cy="42" r="5"/><circle className="dot" cx="120" cy="66" r="5"/><circle className="rng" cx="120" cy="90" r="5"/>
+                  <path className="go" d="M150 66h20"/><path className="go" d="M164 60l6 6-6 6"/>
+                  <rect className="pill" x="178" y="20" width="118" height="92" rx="12"/>
+                  <path className="bar" d="M194 42h30"/><rect className="hl" x="232" y="35" width="48" height="14" rx="4"/><rect className="hl" x="194" y="59" width="72" height="14" rx="4"/><path className="bar" d="M194 90h56"/>
+                </svg>
+              </span>
               <span className="sol-k"><span className="res-k">Stay</span></span>
               <h2>Adherence Intelligence</h2>
               <p>Why do refills stall? The reason behind each gap, read from the care-team notes.</p>
               <span className="case-for"><span><b>For</b>Patient services</span><span><b>Metric</b>Persistence</span></span>
               <span className="res-m">See Adherence Intelligence<i className="arrows"></i></span>
+            </Link>
+            <Link className="res-card" href="/solutions/notes-intelligence">
+              <span className="res-art" aria-hidden="true">
+                <svg viewBox="0 0 320 132">
+                  <rect className="pill" x="24" y="14" width="272" height="34" rx="12"/>
+                  <rect className="hl" x="38" y="24" width="52" height="14" rx="4"/><path className="bar" d="M100 31h18"/><rect className="hl" x="128" y="24" width="64" height="14" rx="4"/><path className="bar" d="M202 31h14"/><rect className="hl" x="226" y="24" width="56" height="14" rx="4"/>
+                  <path className="go" d="M64 48v16M160 48v16M254 48v16"/>
+                  <rect className="bx" x="24" y="64" width="80" height="52" rx="10"/><path className="ink-l" d="M38 82h30"/><path className="bar" d="M38 100h50"/>
+                  <rect className="bx" x="120" y="64" width="80" height="52" rx="10"/><path className="ink-l" d="M134 82h36"/><path className="bar" d="M134 100h44"/>
+                  <rect className="bx" x="216" y="64" width="80" height="52" rx="10"/><path className="ink-l" d="M230 82h26"/><path className="bar" d="M230 100h52"/>
+                </svg>
+              </span>
+              <span className="sol-k"><span className="res-k">Every stage</span></span>
+              <h2>Notes Intelligence</h2>
+              <p>What did the care team write down, and what does it change? Who said it, which source decides and what is still open.</p>
+              <span className="case-for"><span><b>For</b>Patient services and market access</span><span><b>Metric</b>Time to first shipment, persistence</span></span>
+              <span className="res-m">See Notes Intelligence<i className="arrows"></i></span>
             </Link>
           </div>
         </div>
@@ -49,8 +92,8 @@ export function SolutionsPage() {
       <section className="soft" id="scenarios">
         <div className="wrap">
           <div className="head">
-            <div><p className="label">Scenarios</p><h2>Twelve things teams use it for.</h2></div>
-            <p className="lede">Select a team to see its scenarios. A mark shows what is still in preview.</p>
+            <div><p className="label">Scenarios</p><h2>Sixteen things teams use it for.</h2></div>
+            <p className="lede">Select a team to see its scenarios. A mark shows what is in preview or in development.</p>
           </div>
           <div className="bar-row">
             <div className="seg" id="scnTabs" role="tablist" aria-label="Scenarios by team">
@@ -60,7 +103,7 @@ export function SolutionsPage() {
               <button type="button" role="tab" aria-controls="scn" aria-selected="false" data-team="services">Patient services</button>
               <button type="button" role="tab" aria-controls="scn" aria-selected="false" data-team="access">Market access</button>
             </div>
-            <p className="scn-n" id="scnN" aria-live="polite">12 scenarios</p>
+            <p className="scn-n" id="scnN" aria-live="polite">16 scenarios</p>
           </div>
           <div className="scn" id="scn">
             <article data-team="brand field">
@@ -112,6 +155,26 @@ export function SolutionsPage() {
               <p className="scn-k"><span><Link href="/solutions/adherence-intelligence">Adherence Intelligence</Link></span></p>
               <h3>Catch a gap from the notes</h3>
               <p>Alerts raised from what the care team wrote down.</p>
+            </article>
+            <article data-team="services access">
+              <p className="scn-k"><span><Link href="/solutions/notes-intelligence">Notes Intelligence</Link></span></p>
+              <h3>Read every note, not a sample</h3>
+              <p>In one program more than 100,000 care-team notes were read, with the shipment and authorization records.</p>
+            </article>
+            <article data-team="services access">
+              <p className="scn-k"><span><Link href="/solutions/notes-intelligence">Notes Intelligence</Link></span></p>
+              <h3>Search the notes in plain language</h3>
+              <p>Ask what the notes say about a payer, a pharmacy or a reason, and open the notes behind the answer.</p>
+            </article>
+            <article data-team="access services">
+              <p className="scn-k"><span><Link href="/solutions/notes-intelligence">Notes Intelligence</Link></span></p>
+              <h3>Catch the reason the letter corrects</h3>
+              <p>A document outranks what was said on the phone, and its date starts the appeal clock.</p>
+            </article>
+            <article data-team="services">
+              <p className="scn-k"><span><Link href="/solutions/notes-intelligence">Notes Intelligence</Link></span><span className="mark">In development</span></p>
+              <h3>Keep every fact in a line</h3>
+              <p>One line of a note as a record, each fact tied to the words that support it.</p>
             </article>
             <article data-team="brand field services access">
               <p className="scn-k"><span><Link href="/platform#product">Every solution</Link></span></p>
