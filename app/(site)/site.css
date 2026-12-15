@@ -1191,7 +1191,8 @@
     .nums div+div{padding-left:14px}
     .nums div:nth-child(3){padding-left:0}
   }
-  /* ---------- our agents in action: a drawer inside a scenario, and in it one simulated browser window ---------- */
+  /* ---------- our agents in action: a drawer inside a scenario. It shows four things, one at a time: the outcome,
+     the agents, a run, and privacy and validation. A simulated browser window is used only for synthetic data ---------- */
   /* what opens it: a badge in the opening of the page, a button in a scenario, a line of text in a tile */
   .mark.agx-go{position:relative;color:#fff;background:var(--lens);box-shadow:var(--lens-edge);cursor:pointer;transition:transform .18s ease}
   .mark.agx-go::before{border:0;width:7px;height:7px;background:var(--green-bright);box-shadow:0 0 0 3px rgba(63,192,142,.28)}
@@ -1210,222 +1211,374 @@
   .scn article{scroll-margin-top:84px;transition:box-shadow .25s ease}
   .scn article.agx-on{box-shadow:0 0 0 1.5px var(--green),0 22px 34px -28px rgba(13,42,32,.55)}
 
-  /* the drawer: closed it has no height, and it opens by growing */
+  /* the drawer: closed it has no height, and it opens by growing. What clips it does not scroll, so the buttons of a
+     run can stay at the foot of the screen while the run is taller than the screen */
   .agx{display:grid;grid-template-rows:0fr;min-width:0;scroll-margin-top:84px;transition:grid-template-rows .5s cubic-bezier(.3,.85,.25,1),margin-top .5s cubic-bezier(.3,.85,.25,1)}
   .agx.open{grid-template-rows:1fr}
-  .agx-in{min-width:0;min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .5s}
+  .agx-in{min-width:0;min-height:0;overflow:hidden;overflow:clip;visibility:hidden;transition:visibility 0s .5s}
   .agx.open>.agx-in{visibility:visible;transition-delay:0s}
   .agx-pad{position:relative;padding:clamp(18px,2.6vw,36px);background:linear-gradient(160deg,#EEF5F0,#E4EEE8)}
+  .case:has(>.agx){overflow:clip}
   .case>.agx{grid-column:1 / -1}
   .case>.agx .agx-pad{box-shadow:inset 0 1px 0 rgba(6,6,6,.07)}
   .agx.lone .agx-pad{border-radius:28px;box-shadow:inset 0 0 0 1px rgba(6,6,6,.07)}
   .agx.lone.open{margin-top:16px}
   .scn>.agx{grid-column:1 / -1;margin-top:-14px}
   .scn>.agx.open{margin-top:0}
-  .agx-x{position:absolute;z-index:2;top:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.08),0 6px 14px -8px rgba(6,6,6,.4)}
-  .agx-run{display:none}
-  .agx-run.on{display:block}
-  .agx.open .agx-run.on{animation:gx-fade .35s ease both}
-  .agx-top{padding-right:50px;margin-bottom:clamp(14px,1.8vw,20px)}
-  .agx-k{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:14.5px;font-weight:600;color:var(--green-ink);margin-bottom:8px}
-  .agx-top h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.035em;line-height:1.1;max-width:none}
-  .agx-top h3+p{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--graphite);max-width:112ch}
-  .agx-fine{margin-top:12px;max-width:100ch}
+  .agx-x{position:absolute;z-index:2;top:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);width:40px;height:40px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.08),0 6px 14px -8px rgba(6,6,6,.4)}
 
-  /* the window: a browser's bar, then the agents, the turn of one of them, and the outcome */
-  .agx-win{border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.06),inset 0 1px 0 #fff,0 46px 70px -52px rgba(6,6,6,.55),0 14px 26px -20px rgba(6,6,6,.2);overflow:hidden;font-size:14px;line-height:1.4;text-align:left}
-  .agx-bar{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,440px) minmax(max-content,1fr);align-items:center;gap:8px 14px;padding:9px 14px;background:linear-gradient(180deg,#F8FAF9,#ECF0ED);box-shadow:inset 0 -1px 0 rgba(6,6,6,.09)}
+  /* its head: what it is, and the four views in the order they are meant to be read */
+  .agx-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;min-height:40px;padding-right:54px;margin-bottom:clamp(14px,1.6vw,20px)}
+  .agx-k{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:600;color:var(--green-ink)}
+  .agx-stages{background:rgba(255,255,255,.72)}
+  .agx-stage,.agx-res,.agx-run{display:none}
+  .agx-stage.on,.agx-res.on,.agx-run.on{display:block}
+  .agx.open .agx-stage.on{animation:gx-fade .35s ease both}
+  .agx-top{margin-bottom:clamp(12px,1.5vw,16px)}
+  .agx-top h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:clamp(22px,2.2vw,29px);letter-spacing:-.035em;line-height:1.1;max-width:none}
+  .agx-top h3+p{margin-top:7px;font-size:16.5px;line-height:1.42;color:var(--graphite);max-width:98ch}
+  .agx-next{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 22px;margin-top:16px}
+  .agx-next .fine{flex:1 1 300px;max-width:88ch;margin:0;font-size:13.5px}
+  .agx-next .step-btn{height:48px;padding:0 22px;font-size:15.5px}
+  .agx-next .step-btn .arrows{width:24px;height:10px}
+
+  /* the window: a browser's bar, and under it only synthetic data */
+  .agx-win{border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.06),inset 0 1px 0 #fff,0 46px 70px -52px rgba(6,6,6,.55),0 14px 26px -20px rgba(6,6,6,.2);overflow:hidden;overflow:clip;font-size:15.5px;line-height:1.42;text-align:left}
+  .agx-bar{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,460px) minmax(max-content,1fr);align-items:center;gap:8px 14px;padding:10px 14px;background:linear-gradient(180deg,#F8FAF9,#ECF0ED);box-shadow:inset 0 -1px 0 rgba(6,6,6,.09)}
   .agx-lights{display:flex;align-items:center;gap:7px}
   .agx-lights i{width:11px;height:11px;border-radius:50%;background:#FF5F57;box-shadow:inset 0 0 0 .5px rgba(6,6,6,.2)}
   .agx-lights i:nth-child(2){background:#FEBC2E}
   .agx-lights i:nth-child(3){background:#28C840}
   .agx-lights svg{width:38px;height:16px;margin-left:12px;fill:none;stroke:#98A39D;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .agx-url{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:28px;padding:0 12px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.09),0 1px 2px rgba(6,6,6,.05);font-size:12.5px;line-height:1;color:var(--graphite);white-space:nowrap}
-  .agx-url svg{flex:none;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .agx-url{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:30px;padding:0 12px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.09),0 1px 2px rgba(6,6,6,.05);font-size:13.5px;line-height:1;color:var(--graphite);white-space:nowrap}
+  .agx-url svg{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .agx-url b{flex:none;font-weight:600;color:var(--ink)}
   .agx-url span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .agx-bar .synth{justify-self:end}
-  .agx-body{display:grid;grid-template-columns:232px minmax(0,1fr) minmax(0,352px)}
-  .agx-cap{margin:0 0 10px 6px;font-size:12px;font-weight:600;color:var(--graphite)}
+  .agx-bar .synth{justify-self:end;font-size:12.5px}
+  .agx-cap{margin:0 0 8px 2px;font-size:13.5px;font-weight:600;color:var(--graphite)}
 
-  /* the agents, in the order they work, and the person at the end. A row of arrows runs from the one at work to the next */
-  .agx-side{min-width:0;padding:16px 12px 16px;background:#F6F9F7;box-shadow:inset -1px 0 0 rgba(6,6,6,.07)}
-  .agx-rail{display:flex;flex-direction:column;gap:18px}
-  .agx-rail button{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:10px;width:100%;padding:6px 8px;border:0;border-radius:14px;background:transparent;font:inherit;font-size:14px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--graphite);text-align:left;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  /* the agents of a run, in the order they work, and the person at the end. Lit arrows run from the one at work to
+     the next. A lock stands where work is handed across a line */
+  .agx-rail{display:flex;align-items:stretch;padding:10px 14px 8px;background:#F6F9F7;box-shadow:inset 0 -1px 0 rgba(6,6,6,.07);overflow-x:auto;scrollbar-width:none}
+  .agx-rail::-webkit-scrollbar{display:none}
+  .agx-rail button{position:relative;flex:1 1 0;min-width:128px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:7px 10px 8px;border:0;border-radius:14px;background:transparent;font:inherit;font-size:14.5px;font-weight:600;line-height:1.22;letter-spacing:-.01em;color:var(--graphite);text-align:left;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
   .agx-rail button:hover{background:rgba(255,255,255,.85)}
-  .agx-rail button i{font-style:normal;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #AEBAB3;font-size:12.5px;font-weight:600;line-height:1;color:var(--graphite);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
-  .agx-rail button svg,.agx-who svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .agx-rail button i{position:relative;z-index:1;font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #AEBAB3;font-size:14px;font-weight:600;line-height:1;color:var(--graphite);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .agx-rail button svg,.agx-who svg,.agx-cast button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .agx-rail button.done{color:var(--ink)}
   .agx-rail button.done i{background:var(--green);box-shadow:none;color:#fff}
   .agx-rail button[aria-selected="true"]{color:var(--ink);background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.07),0 14px 24px -18px rgba(6,6,6,.5)}
   .agx-rail button[aria-selected="true"] i{background:var(--lens);box-shadow:var(--lens-edge),0 0 0 4px rgba(63,192,142,.3);color:#fff}
   .agx-rail button.who[aria-selected="true"] i{background:linear-gradient(180deg,#1F9B6E,var(--green-ink));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(63,192,142,.3)}
   .agx-win.playing .agx-rail button[aria-selected="true"] i{animation:agx-beat 1.5s ease-in-out infinite}
-  .agx-rail button::after,.agx-wall::after{content:"";position:absolute;left:20px;top:calc(100% + 2px);width:2px;height:14px;border-radius:2px;background:#CFD9D3}
-  .agx-wall::after{left:18.5px}
-  .agx-rail button.done::after,.agx-rail .done+.agx-wall::after{background:var(--green)}
-  .agx-rail button[aria-selected="true"]::after,.agx-rail [aria-selected="true"]+.agx-wall::after{margin-left:-4px;top:100%;width:10px;height:18px;border-radius:0;-webkit-mask:var(--chev-d) center/100% 100% no-repeat;mask:var(--chev-d) center/100% 100% no-repeat;background:var(--light-d) 0 100%/100% 300%;animation:gx-fall 1.2s linear infinite}
+  .agx-rail button::after{content:"";position:absolute;left:47px;right:-3px;top:21px;height:2px;border-radius:2px;background:#CFD9D3}
+  .agx-rail button.done::after{background:var(--green)}
+  .agx-rail button[aria-selected="true"]::after{top:17px;height:10px;border-radius:0;-webkit-mask:var(--chev) 0 50%/25px 10px repeat-x;mask:var(--chev) 0 50%/25px 10px repeat-x;background:var(--light) 100% 0/300% 100%;animation:gx-sweep 1.2s linear infinite}
   .agx-rail button.who::after{display:none}
-  /* Patient Find: the line between the two layers, and the one thing that may cross it */
-  .agx-wall{position:relative;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1.5px dashed rgba(6,6,6,.26);border-radius:10px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;line-height:1.2;color:var(--ink)}
-  .agx-wall svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .agx-rail button.lock{flex:.9 1 0;min-width:108px;font-size:13.5px}
+  .agx-rail button.lock i{border:1.5px dashed rgba(6,6,6,.5);box-shadow:none;color:var(--ink)}
+  .agx-rail button.lock svg{width:14px;height:14px;stroke-width:2.1}
+  .agx-rail button.lock.done i{border-style:solid;border-color:var(--green);background:var(--green-tint);color:var(--green-ink)}
+  .agx-rail button.lock[aria-selected="true"] i{border:0;background:var(--lens);box-shadow:var(--lens-edge),0 0 0 4px rgba(63,192,142,.3);color:#fff}
 
-  /* one agent's turn: what it receives, reads and finds, and what it hands on */
+  /* one agent's turn: what it receives, reads, uses and finds, and what it hands on */
+  .agx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,424px)}
   .agx-turns{display:grid;min-width:0}
-  .agx-turn{grid-area:1 / 1;min-width:0;visibility:hidden;padding:18px 20px 20px}
+  .agx-turn{grid-area:1 / 1;min-width:0;visibility:hidden;padding:18px 22px 18px}
   .agx-turn.on{visibility:visible}
-  .agx-who{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:start;gap:6px 12px;margin-bottom:14px}
-  .agx-who>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--lens);box-shadow:var(--lens-edge);font-size:14px;font-weight:600;line-height:1;color:#fff}
+  .agx-who{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:start;gap:6px 13px;margin-bottom:12px}
+  .agx-who>i{flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--lens);box-shadow:var(--lens-edge);font-size:16px;font-weight:600;line-height:1;color:#fff}
   .agx-who.who>i{background:linear-gradient(180deg,#1F9B6E,var(--green-ink));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .agx-who.lock>i{border:1.5px dashed rgba(6,6,6,.55);background:#fff;box-shadow:none;color:var(--ink)}
   .agx-who p{min-width:0}
-  .agx-who b{display:block;font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
-  .agx-who p span{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--graphite)}
-  .agx-zone{flex:none;font-style:normal;font-size:11.5px;font-weight:600;line-height:1.2;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--mist);box-shadow:0 0 0 1px rgba(6,6,6,.07);color:var(--graphite)}
-  .agx-steps>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-  .agx-steps dt{padding-top:1px;font-size:12.5px;font-weight:600;color:var(--graphite)}
-  .agx-steps dd{min-width:0;font-size:14px;line-height:1.4}
-  .agx-steps dd>small{display:flex;align-items:center;gap:8px;margin-bottom:2px;font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--graphite)}
-  .agx-steps dd>small .arrows{width:22px;height:9px}
-  .agx-tx dd{font-weight:600;letter-spacing:-.01em}
+  .agx-who b{display:block;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+  .agx-who p span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--graphite)}
+  .agx-who-r{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .agx-zone{flex:none;font-style:normal;font-size:12.5px;font-weight:600;line-height:1.2;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--mist);box-shadow:0 0 0 1px rgba(6,6,6,.07);color:var(--graphite)}
+  .agx-about{border:0;background:none;padding:3px 0;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--green-ink);text-decoration:underline;text-decoration-color:rgba(15,97,67,.35);text-underline-offset:3px;cursor:pointer}
+  .agx-about:hover{text-decoration-color:currentColor}
+  .agx-steps>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+  .agx-steps>div>dt{padding-top:2px;font-size:13.5px;font-weight:600;color:var(--graphite)}
+  .agx-steps>div>dd{min-width:0;font-size:15.5px;line-height:1.42}
+  .agx-steps>div>dd>small{display:flex;align-items:center;gap:8px;margin-bottom:2px;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--graphite)}
+  .agx-steps>div>dd>small .arrows{width:24px;height:10px}
+  .agx-tx>dd{font-weight:600;letter-spacing:-.01em}
+  /* a chip with a green square is something read, and one with a dark diamond is a tool */
   .agx-src{display:flex;flex-wrap:wrap;gap:6px}
-  .agx-src li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;line-height:1.2;padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(23,128,90,.3)}
+  .agx-src li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;line-height:1.2;padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(23,128,90,.3)}
   .agx-src li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--green)}
-  .agx-find{padding:3px 12px;border-radius:14px;background:var(--mist);container-type:inline-size}
+  .agx-src.use li{box-shadow:0 0 0 1px rgba(6,6,6,.16)}
+  .agx-src.use li::before{border-radius:1px;background:var(--ink);transform:rotate(45deg)}
+  .agx-src.use li.dev{box-shadow:none;border:1.5px dashed rgba(6,6,6,.32);padding:3.5px 9px;color:var(--graphite)}
+  .agx-src.use li.dev::before{background:#98A39D}
+  .agx-src.use li small{font-size:12px;font-weight:600;color:var(--graphite)}
+  .agx-find{padding:3px 13px;border-radius:14px;background:var(--mist);container-type:inline-size}
   .agx-find>*+*{border-top:1px solid rgba(6,6,6,.07)}
-  .agx-rows li{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;font-size:13px;line-height:1.4}
+  .agx-rows li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.38}
   .agx-rows li+li{border-top:1px solid rgba(6,6,6,.07)}
-  .agx-rows code{font-family:var(--mono);font-size:12.5px;font-weight:500}
-  .agx-rows li>b{font-size:12.5px;font-weight:500;color:var(--graphite)}
-  .agx-rows em{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;color:var(--green-ink)}
+  .agx-rows code{font-family:var(--mono);font-size:14px;font-weight:500}
+  .agx-rows li>b{font-size:14px;font-weight:500;color:var(--graphite)}
+  .agx-rows em{font-style:normal;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--green-ink)}
   .agx-rows li.off span,.agx-rows li.off em{color:var(--graphite)}
+  .agx-rows li.off code{color:var(--graphite);text-decoration:line-through;text-decoration-color:rgba(6,6,6,.4)}
   /* where the box of findings is narrow, the verdict goes under what was found */
-  @container (max-width:300px){
-    .agx-rows li{grid-template-columns:84px minmax(0,1fr);row-gap:1px}
+  @container (max-width:400px){
+    .agx-rows li{grid-template-columns:100px minmax(0,1fr);row-gap:1px}
     .agx-rows em{grid-column:2;justify-self:start}
   }
-  .agx-rows li.off code{color:var(--graphite);text-decoration:line-through;text-decoration-color:rgba(6,6,6,.4)}
-  .agx-q{padding:8px 0;font-family:var(--mono);font-size:12.5px;line-height:1.8}
-  .agx-q small{display:block;margin-bottom:1px;font-family:var(--font);font-size:12px;line-height:1.3;color:var(--graphite)}
-  .agx-win mark{background:#A6ECCB;color:#04261A;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:0;border-radius:4px;padding:2px 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .agx-q{padding:8px 0;font-family:var(--mono);font-size:14px;line-height:1.68}
+  .agx-q small{display:block;margin-bottom:1px;font-family:var(--font);font-size:13.5px;line-height:1.3;color:var(--graphite)}
+  .agx-win mark{background:#A6ECCB;color:#04261A;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0;border-radius:4px;padding:2px 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .agx-win mark.x{background:rgba(6,6,6,.1);color:var(--ink)}
-  .agx-say{padding:8px 0;font-size:13px;line-height:1.4;color:#2B322E}
+  .agx-say{padding:8px 0;font-size:14.5px;line-height:1.38;color:#2B322E}
+  .agx-not svg,.agx-ends svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .agx.open .agx-turn.on .agx-who{animation:gx-fade .35s ease both}
   .agx.open .agx-turn.on .agx-steps>div{animation:gx-rise .45s cubic-bezier(.2,.7,.2,1) both}
-  .agx.open .agx-turn.on .agx-steps>div:nth-child(2){animation-delay:.35s}
-  .agx.open .agx-turn.on .agx-steps>div:nth-child(3){animation-delay:.95s}
-  .agx.open .agx-turn.on .agx-steps>div:nth-child(4){animation-delay:1.75s}
-  .agx.open .agx-turn.on .agx-src li{animation:agx-lit .9s ease .5s both}
-  .agx.open .agx-turn.on .agx-src li:nth-child(2){animation-delay:.68s}
-  .agx.open .agx-turn.on .agx-src li:nth-child(3){animation-delay:.86s}
+  .agx.open .agx-turn.on .agx-steps>div:nth-child(2){animation-delay:.3s}
+  .agx.open .agx-turn.on .agx-steps>div:nth-child(3){animation-delay:.7s}
+  .agx.open .agx-turn.on .agx-steps>div:nth-child(4){animation-delay:1.2s}
+  .agx.open .agx-turn.on .agx-steps>div:nth-child(5){animation-delay:2s}
+  .agx.open .agx-turn.on .agx-src li{animation:agx-lit .9s ease .45s both}
+  .agx.open .agx-turn.on .agx-src li:nth-child(2){animation-delay:.6s}
+  .agx.open .agx-turn.on .agx-src li:nth-child(3){animation-delay:.75s}
+  .agx.open .agx-turn.on .agx-src.use li{animation-delay:.85s}
+  .agx.open .agx-turn.on .agx-src.use li:nth-child(2){animation-delay:1s}
+  .agx.open .agx-turn.on .agx-src.use li:nth-child(3){animation-delay:1.15s}
+  .agx.open .agx-turn.on .agx-src.use li:nth-child(4){animation-delay:1.3s}
 
-  /* the outcome: each piece appears once the agent that produces it has done its part, and the last piece is a person's */
+  /* the one item the agents were not sure about, and the two things a person can do with it */
+  .agx-chk{font-weight:400;letter-spacing:0}
+  .agx-chk-i{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .agx-chk-i code{font-family:var(--mono);font-size:14.5px;font-weight:500;letter-spacing:0}
+  .agx-chk-i>b{font-size:13px;font-weight:600;line-height:1.2;padding:3px 9px;border-radius:999px;white-space:nowrap;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.1);color:var(--graphite)}
+  .agx-chk dl{display:grid;gap:4px;margin-top:8px}
+  .agx-chk dl>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.42}
+  .agx-chk dt{font-weight:600;color:var(--graphite)}
+  .agx-picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .agx-picks button{height:42px;padding:0 17px;border:0;border-radius:999px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:#fff;box-shadow:0 0 0 1.5px rgba(6,6,6,.26);cursor:pointer;transition:background .18s ease,box-shadow .18s ease,color .18s ease}
+  .agx-picks button:hover{box-shadow:0 0 0 1.5px var(--green)}
+  .agx-picks button[aria-pressed="true"]{color:#fff;background:var(--lens);box-shadow:var(--lens-edge)}
+  .agx-picks button[disabled]{cursor:default}
+  .agx-picks button[disabled]:not([aria-pressed="true"]){opacity:.45;box-shadow:0 0 0 1.5px rgba(6,6,6,.16)}
+  .agx-not{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--graphite)}
+  .agx-not svg{margin-top:3px}
+  .agx-rev{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:0;line-height:1.2;padding:3px 9px 3px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle;color:var(--ink);background:#fff;border:1.5px dashed rgba(6,6,6,.5)}
+  .agx-rev::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+  .agx-rev.done{border-style:solid;border-color:rgba(23,128,90,.34);background:linear-gradient(180deg,#F1FAF5,#DDF1E6);color:var(--green-ink)}
+  .agx-rev.done::before{background:var(--green)}
+  .agx-line .agx-rev{margin-left:8px}
+
+  /* the outcome. On its own it is whole. In a run each piece is faint until the agent that produces it has done
+     its part, and is ringed while that agent is at work; the last piece is a person's */
   .agx-out{min-width:0;padding:16px;background:linear-gradient(160deg,#EEF5F0,#E4EEE8);box-shadow:inset 1px 0 0 rgba(6,6,6,.07)}
-  .agx-out .agx-cap{margin-left:2px}
   .agx-card{border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.06),inset 0 1px 0 #fff,0 26px 44px -36px rgba(6,6,6,.45);overflow:hidden}
-  .agx-card-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px 10px 14px}
-  .agx-card-h b{font-size:15px;font-weight:600;letter-spacing:-.015em}
-  /* a pale block stands where each piece will be, and lifts once its agent has done its part */
-  .agx-out [data-at]{position:relative}
-  .agx-out [data-at]::after{content:"";position:absolute;z-index:1;inset:-1px -4px;border-radius:7px;background:#ECF1EE;transition:opacity .5s ease}
-  .agx-out [data-at].in::after{opacity:0;pointer-events:none}
-  .agx-out [data-at].in.new::after{transition-delay:2.3s}
-  .agx-out .agx-gate.in.new::after{transition-delay:.5s}
-  .agx-out .agx-sum::after{inset:0 10px 8px}
-  .agx-out .agx-gate::after{inset:9px 10px 10px}
-  .agx-out .agx-foot::after,.agx-out .agx-b::after{inset:0}
-  .agx-win.reset [data-at]::after,.agx-win.reset .agx-b i{transition:none}
-  .agx-sum{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 14px 10px;font-size:12.5px;color:var(--graphite)}
+  .agx-card-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px 11px 16px}
+  .agx-card-h b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+  :where(.agx-run .agx-out [data-at]){border-radius:7px}
+  .agx-run .agx-out [data-at]{outline:2px solid transparent;outline-offset:3px;transition:opacity .5s ease,outline-color .45s ease}
+  .agx-run .agx-out [data-at]:not(.in){opacity:.26}
+  .agx-run .agx-out [data-at].now{outline-color:rgba(63,192,142,.9)}
+  .agx-run .agx-out [data-at].late{transition-delay:2.1s}
+  .agx-win.reset [data-at],.agx-win.reset .agx-b i{transition:none}
+  .agx-sum{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 16px 11px;font-size:14px;color:var(--graphite)}
   .agx-sum b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-  .agx-ask{margin:0 10px 6px;padding:10px 12px;border-radius:12px;background:var(--mist);font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-  .agx-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;padding:9px 14px 10px;border-top:1px solid rgba(6,6,6,.06)}
+  .agx-ask{margin:0 12px 6px;padding:11px 13px;border-radius:12px;background:var(--mist);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .agx-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px 10px;border-top:1px solid rgba(6,6,6,.06)}
   .agx-r>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;min-width:0}
-  .agx-r code{font-family:var(--mono);font-size:13px;font-weight:500}
-  .agx-r>div b{font-size:14px;font-weight:600;letter-spacing:-.01em}
-  .agx-r small{font-size:12px;color:var(--graphite)}
-  .agx-r p{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;min-height:18px;font-size:12.5px;line-height:1.4;color:var(--graphite)}
+  .agx-r code{font-family:var(--mono);font-size:14.5px;font-weight:500}
+  .agx-r>div b{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+  .agx-r small{font-size:13.5px;color:var(--graphite)}
+  .agx-r p{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:21px;font-size:14px;line-height:1.4;color:var(--graphite)}
   .agx-r p b{font-weight:600;color:var(--ink)}
-  .agx-n{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .agx-lvl{font-size:12px;font-weight:600;line-height:1.2;padding:4px 10px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#fff,#ECF0ED);box-shadow:0 0 0 1px rgba(6,6,6,.1),inset 0 1px 0 #fff;color:var(--ink)}
+  .agx-r .tier{font-size:14px}
+  .agx-r .when{font-size:13px}
+  .agx-n{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .agx-lvl{font-size:13px;font-weight:600;line-height:1.2;padding:4px 11px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#fff,#ECF0ED);box-shadow:0 0 0 1px rgba(6,6,6,.1),inset 0 1px 0 #fff;color:var(--ink)}
   .agx-lvl.hi{background:var(--lens);box-shadow:var(--lens-edge);color:#fff}
   .agx-lvl.lo{background:transparent;box-shadow:0 0 0 1px rgba(6,6,6,.1);color:var(--graphite)}
-  .agx-line{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px solid rgba(6,6,6,.06)}
-  .agx-line dt{padding-top:1px;font-size:12.5px;color:var(--graphite)}
-  .agx-line dd{min-width:0;font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .agx-line{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:9px 16px;border-top:1px solid rgba(6,6,6,.06)}
+  .agx-line dt{padding-top:1px;font-size:13.5px;color:var(--graphite)}
+  .agx-line dd{min-width:0;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.38}
   .agx-line dd>span{display:block}
-  .agx-line dd code{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0}
-  .agx-ev{display:block;margin-top:4px;font-size:12px;font-weight:500;letter-spacing:0;line-height:1.5;color:var(--green-ink)}
-  .agx-bars{padding:4px 14px 8px;border-top:1px solid rgba(6,6,6,.06)}
-  .agx-b{display:grid;grid-template-columns:112px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:6px 0;font-size:12.5px;line-height:1.25}
-  .agx-b small{display:block;font-size:11.5px;color:var(--graphite)}
-  .agx-b i{display:block;height:9px;border-radius:999px;background:linear-gradient(90deg,var(--green-ink),var(--green) 45%,#35B587);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .agx-line dd code{font-family:var(--mono);font-size:14.5px;font-weight:500;letter-spacing:0}
+  .agx-ev{display:block;margin-top:4px;font-size:13.5px;font-weight:500;letter-spacing:0;line-height:1.5;color:var(--green-ink)}
+  .agx-bars{padding:5px 16px 9px;border-top:1px solid rgba(6,6,6,.06)}
+  .agx-b{display:grid;grid-template-columns:132px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:5px 0;font-size:14px;line-height:1.25}
+  .agx-b small{display:block;font-size:13px;color:var(--graphite)}
+  .agx-b i{display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--green-ink),var(--green) 45%,#35B587);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
   .agx-b.low i{background:#B9C4BE}
-  .agx-b.in i{transform:none}
-  .agx-b.in.new i{transition-delay:2.3s}
+  .agx-run .agx-b:not(.in) i{transform:scaleX(0)}
+  .agx-run .agx-b.late i{transition-delay:2.1s}
   .agx-b b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-  .agx-foot{margin:6px 10px 10px;padding:10px 12px;border-radius:12px;background:var(--mist);font-size:12.5px;line-height:1.45;color:var(--graphite)}
+  /* a bar with no figure: it says where the real one comes from */
+  .agx-b.open{grid-template-columns:132px minmax(0,1fr)}
+  .agx-b.open em{font-style:normal;display:block;padding:6px 13px;border-radius:999px;border:1.5px dashed rgba(6,6,6,.34);font-size:13.5px;font-weight:500;line-height:1.25;color:var(--graphite)}
+  .agx-rv{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:0;padding:10px 16px;border-top:1px solid rgba(6,6,6,.06);font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+  .agx-rv code{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0}
+  .agx-foot{margin:6px 12px 12px;padding:11px 13px;border-radius:12px;background:var(--mist);font-size:14px;line-height:1.45;color:var(--graphite)}
   .agx-foot b{font-weight:600;color:var(--ink)}
-  .agx-gate{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px 13px;border-top:1px solid var(--line)}
-  .agx-gate p{flex:1 1 150px;font-size:12.5px;line-height:1.4;color:var(--graphite)}
+  .agx-gate{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 16px 14px;border-top:1px solid var(--line)}
+  .agx-gate p{flex:1 1 170px;font-size:14px;line-height:1.4;color:var(--graphite)}
   .agx-gate.said p{color:var(--green-ink)}
   .agx-gate.said .step-btn{display:none}
-  .agx-gate .step-btn{height:38px;padding:0 16px;font-size:13.5px}
-  .agx-gate .step-btn[disabled]{opacity:.5;cursor:default;transform:none}
+  .agx-gate .step-btn{height:44px;padding:0 20px;font-size:15px}
+  .agx-gate .step-btn[disabled]{opacity:.45;cursor:default;transform:none}
 
-  /* under the window: how far the line has got, and the buttons that play it, pause it and step through it */
-  .agx-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:11px 14px 12px;box-shadow:inset 0 1px 0 rgba(6,6,6,.09)}
-  .agx-prog{grid-column:1 / -1;display:flex;gap:4px}
-  .agx-prog i{position:relative;flex:1 1 0;height:3px;border-radius:3px;background:#DDE4E0;overflow:hidden}
+  /* at the foot of a run: how far it has got, and the buttons that play it, pause it and step through it. They stay
+     at the foot of the screen for as long as the run is on it */
+  .agx-ctl{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 18px;padding:16px 16px 12px;background:rgba(255,255,255,.97);box-shadow:0 -16px 28px -24px rgba(6,6,6,.5)}
+  .agx-prog{position:absolute;left:0;right:0;top:0;display:flex;gap:3px}
+  .agx-prog i{position:relative;flex:1 1 0;height:5px;background:#DDE4E0;overflow:hidden}
   .agx-prog i::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:0 50%}
   .agx-prog i.done::after{transform:none}
   .agx-prog i.now::after{transform:scaleX(var(--p,0))}
-  .agx-btns{display:flex;align-items:center;gap:6px}
-  .agx-btns button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:36px;padding:0;border:0;border-radius:999px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--mist);cursor:pointer;transition:background .18s ease,transform .18s ease}
-  .agx-btns button:hover{background:var(--green-tint)}
-  .agx-btns [data-agx="play"]{min-width:94px;padding:0 16px 0 12px;color:#fff;background:var(--lens);box-shadow:var(--lens-edge)}
-  .agx-btns [data-agx="play"]:hover{background:var(--lens);transform:translateY(-1px)}
-  .agx-btns svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .agx-btns{display:flex;align-items:center;gap:8px}
+  .agx-btns button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 18px;border:0;border-radius:999px;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:#fff;box-shadow:0 0 0 1.5px rgba(6,6,6,.24);cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+  .agx-btns button:hover{background:var(--green-tint);box-shadow:0 0 0 1.5px var(--green)}
+  .agx-btns button[disabled]{opacity:.4;cursor:default;background:#fff;box-shadow:0 0 0 1.5px rgba(6,6,6,.16)}
+  .agx-btns [data-agx="play"]{min-width:142px;padding:0 24px 0 18px;font-size:16px;color:#fff;background:var(--lens);box-shadow:var(--lens-edge),0 0 0 4px rgba(63,192,142,.3)}
+  .agx-btns [data-agx="play"]:hover{background:var(--lens);box-shadow:var(--lens-edge),0 0 0 4px rgba(63,192,142,.55);transform:translateY(-1px)}
+  .agx-btns svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .agx-btns [data-agx="back"] svg,.agx-btns [data-agx="who-back"] svg{margin-left:-5px}
+  .agx-btns [data-agx="next"] svg,.agx-btns [data-agx="who-next"] svg{margin-right:-5px}
   .agx-btns .i-play{fill:currentColor;stroke-width:1.6}
   .agx-btns [data-state="on"] .i-play,.agx-btns [data-state="off"] .i-pause,.agx-btns [data-state="done"] .i-pause{display:none}
   .agx-win.still [data-agx="play"]{display:none}
-  .agx-now{min-width:0;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .agx-note{font-size:12.5px;color:var(--graphite);white-space:nowrap}
+  .agx-now{min-width:0;font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .agx-note{font-size:13.5px;color:var(--graphite);white-space:nowrap}
 
-  /* narrower: the agents run across the top, and then the outcome moves under the turn */
-  @media (max-width:1160px){
-    .agx-body{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
-    .agx-side{grid-column:1 / -1;padding:10px 0;box-shadow:inset 0 -1px 0 rgba(6,6,6,.07)}
-    .agx-side .agx-cap{display:none}
-    .agx-rail{flex-direction:row;align-items:center;gap:26px;padding:6px 16px;overflow-x:auto;scrollbar-width:none}
-    .agx-rail::-webkit-scrollbar{display:none}
-    .agx-rail button{flex:none;width:auto;grid-template-columns:26px auto;padding:6px 14px 6px 6px;white-space:nowrap}
-    .agx-rail button::after,.agx-wall::after{left:calc(100% + 6px);top:50%;width:14px;height:2px;margin:-1px 0 0}
-    .agx-rail button[aria-selected="true"]::after,.agx-rail [aria-selected="true"]+.agx-wall::after{left:calc(100% + 4px);top:50%;width:18px;height:8px;margin:-4px 0 0;-webkit-mask-image:var(--chev);mask-image:var(--chev);background:var(--light) 100% 0/300% 100%;animation-name:gx-sweep}
-    .agx-wall{flex:none;white-space:nowrap}
-  }
-  @media (max-width:860px){
-    .agx-body{grid-template-columns:minmax(0,1fr)}
-    .agx-out{box-shadow:inset 0 1px 0 rgba(6,6,6,.07)}
+  /* 1. the outcome on its own, with the reason behind one finding and the item that waits for a person */
+  .agx-rbody{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .agx-rbody .agx-out{box-shadow:inset -1px 0 0 rgba(6,6,6,.07)}
+  .agx-insp{min-width:0;display:grid;align-content:start;gap:16px;padding:18px 22px 20px}
+  .agx-insp h4{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+  .agx-insp h4 code{font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:0}
+  .agx-why dl{margin-top:10px}
+  .agx-why dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+  .agx-why dt{padding-top:2px;font-size:13.5px;font-weight:600;color:var(--graphite)}
+  .agx-why dd{min-width:0;font-size:15.5px;line-height:1.42}
+  .agx-why dd code{font-family:var(--mono);font-size:14.5px;font-weight:500}
+  .agx-why dd small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;line-height:1.45;color:var(--green-ink)}
+  .agx-why .agx-not{margin-top:2px;padding-top:11px;border-top:1px solid var(--line)}
+  .agx-sure{padding:15px 16px 16px;border-radius:16px;background:var(--mist);box-shadow:inset 0 0 0 1px rgba(6,6,6,.05)}
+  .agx-sure h4{margin-bottom:9px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--graphite)}
+
+  /* 2. the agents: a list to choose from, and beside it what the chosen one does, uses, reads and is measured by */
+  .agx-reg{display:grid;grid-template-columns:minmax(0,348px) minmax(0,1fr);border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.06),inset 0 1px 0 #fff,0 46px 70px -52px rgba(6,6,6,.55),0 14px 26px -20px rgba(6,6,6,.2);overflow:hidden;font-size:15.5px;line-height:1.42;text-align:left}
+  .agx-cast{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;background:#F6F9F7;box-shadow:inset -1px 0 0 rgba(6,6,6,.07)}
+  .agx-cast button{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:4px 11px;width:100%;padding:11px 12px 12px;border:0;border-radius:16px;background:transparent;font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background .2s ease,box-shadow .2s ease}
+  .agx-cast button:hover{background:rgba(255,255,255,.9)}
+  .agx-cast button[aria-selected="true"]{background:#fff;box-shadow:0 0 0 1.5px var(--green),0 16px 26px -20px rgba(13,42,32,.6)}
+  .agx-cast button>i{font-style:normal;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #AEBAB3;font-size:14px;font-weight:600;line-height:1;color:var(--graphite);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .agx-cast button[aria-selected="true"]>i{background:var(--lens);box-shadow:var(--lens-edge);color:#fff}
+  .agx-cast button.who[aria-selected="true"]>i{background:linear-gradient(180deg,#1F9B6E,var(--green-ink));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .agx-cast button>span{min-width:0}
+  .agx-cast button b{display:block;padding-top:4px;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.22}
+  .agx-cast button small{display:block;margin-top:3px;font-size:13.5px;line-height:1.38;color:var(--graphite)}
+  .agx-cast-z{margin:6px 12px 0;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--graphite)}
+  .agx-cast-z:first-child{margin-top:2px}
+  .agx-wall{display:flex;align-items:center;gap:8px;margin:3px 6px 1px;padding:6px 10px;border:1.5px dashed rgba(6,6,6,.38);border-radius:11px;background:rgba(255,255,255,.75);font-size:13px;font-weight:600;line-height:1.2;color:var(--ink)}
+  .agx-wall svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .agx-profs{display:grid;min-width:0}
+  .agx-prof{grid-area:1 / 1;min-width:0;visibility:hidden;padding:20px 24px 20px}
+  .agx-prof.on{visibility:visible}
+  .agx.open .agx-prof.on{animation:gx-fade .3s ease both}
+  .agx-prof .agx-who{margin-bottom:16px}
+  .agx-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding-top:16px;border-top:1px solid var(--line)}
+  .agx-facts h4,.agx-ends dt{margin-bottom:8px;font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--graphite)}
+  .agx-pts li{position:relative;padding-left:18px;font-size:15px;line-height:1.42}
+  .agx-pts li+li{margin-top:6px}
+  .agx-pts li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .agx-pts.kpi li::before{left:1px;top:7px;width:7px;height:7px;border-radius:1px;background:var(--ink)}
+  .agx-tools>div+div{margin-top:9px}
+  .agx-tools dt{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .agx-tools dt .mark,.agx-defs dt .mark{font-size:11.5px;padding:3px 9px 3px 8px}
+  .agx-tools dd{margin-top:1px;font-size:14px;line-height:1.42;color:var(--graphite)}
+  .agx-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+  .agx-ends dt{margin-bottom:4px}
+  .agx-ends dd{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+  .agx-ends dd small{display:flex;align-items:flex-start;gap:7px;margin-top:6px;font-size:13.5px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--graphite)}
+  .agx-ends dd small svg{margin-top:2px}
+  .agx-reg-f{grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 16px 14px;box-shadow:inset 0 1px 0 rgba(6,6,6,.1)}
+
+  /* 4. privacy and validation. Plain cards: nothing on them is simulated. What is measured on real data has a solid
+     card, and what the preview simulates has a dashed one */
+  .agx-proof{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start;font-size:15.5px;line-height:1.42;text-align:left}
+  .agx-val{display:grid;gap:16px;min-width:0}
+  .agx-priv,.agx-real,.agx-sim{min-width:0;border-radius:22px;padding:20px 22px 22px}
+  .agx-priv,.agx-real{background:#fff;box-shadow:0 0 0 1px rgba(6,6,6,.06),inset 0 1px 0 #fff,0 40px 60px -52px rgba(6,6,6,.5),0 14px 26px -22px rgba(6,6,6,.18)}
+  .agx-sim{border:1.5px dashed rgba(6,6,6,.34);background:repeating-linear-gradient(135deg,rgba(6,6,6,.03) 0 9px,rgba(255,255,255,.5) 9px 18px)}
+  .agx-proof h4{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px;font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+  .agx-priv h4:not(:first-child){margin-top:24px}
+  .agx-sim p{font-size:15px;line-height:1.45;color:#2B322E}
+  .agx-defs>div{display:grid;grid-template-columns:156px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+  .agx-defs dt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .agx-defs dd{min-width:0;font-size:15px;line-height:1.45;color:#2B322E}
+  .agx-real .agx-defs>div{grid-template-columns:minmax(0,1fr);gap:3px}
+  .agx-proof .agx-not{margin-top:4px;padding-top:11px;border-top:1px solid var(--line)}
+  .agx-lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr);gap:10px;align-items:stretch}
+  .agx-lane{min-width:0;padding:13px 14px 15px;border-radius:16px;background:var(--mist)}
+  .agx-lane>b{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+  .agx-lane>b svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .agx-lane>span{display:block;margin:2px 0 9px;font-size:13px;color:var(--graphite)}
+  .agx-lane .agx-pts li{font-size:14.5px;line-height:1.38}
+  .agx-lane.mid{border:1.5px dashed rgba(6,6,6,.4);background:#fff}
+  .agx-lane.mid>b{margin-bottom:9px;color:var(--green-ink)}
+  .agx-lane.mid>b .arrows{width:24px;height:10px}
+  .agx-lanes+.agx-not{border-top:0;padding-top:6px}
+
+  /* narrower: the outcome moves under the turn, and each view becomes one column */
+  @media (max-width:1000px){
+    .agx-body,.agx-rbody,.agx-proof{grid-template-columns:minmax(0,1fr)}
+    .agx-out,.agx-rbody .agx-out{box-shadow:inset 0 1px 0 rgba(6,6,6,.07)}
+    .agx-rbody .agx-out{order:0;box-shadow:inset 0 -1px 0 rgba(6,6,6,.07)}
+    .agx-reg{grid-template-columns:minmax(0,1fr)}
+    .agx-cast{flex-direction:row;align-items:stretch;gap:8px;padding:12px;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px 0 rgba(6,6,6,.07)}
+    .agx-cast::-webkit-scrollbar{display:none}
+    .agx-cast button{flex:none;width:auto;grid-template-columns:30px auto;align-items:center;padding:8px 14px 8px 8px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(6,6,6,.08)}
+    .agx-cast button b{padding-top:0;white-space:nowrap}
+    .agx-cast button small,.agx-cast-z{display:none}
+    .agx-wall{flex:none;align-self:center;margin:0;white-space:nowrap}
+    /* in one column an agent's card is as tall as what it holds */
+    .agx-profs{display:block}
+    .agx-prof{display:none;visibility:visible}
+    .agx-prof.on{display:block}
   }
   @media (max-width:700px){
     .agx-pad{padding:16px 12px 18px}
     .agx.lone .agx-pad{border-radius:22px}
-    .agx-top{padding:0 46px 0 4px}
-    .agx-fine{padding:0 4px}
+    .agx-head{padding-right:0}
+    .agx-k{min-height:40px;padding-right:50px}
+    .agx-top{padding:0 4px}
+    .agx-next{padding:0 4px}
+    .agx-next .step-btn{flex:1 1 auto;justify-content:center;height:auto;min-height:48px;padding:10px 18px;white-space:normal;text-align:center}
     .agx-bar{grid-template-columns:auto minmax(0,1fr);padding:9px 12px}
     .agx-lights svg{display:none}
     .agx-bar .synth{grid-column:1 / -1;justify-self:start}
-    .agx-turn{padding:16px 14px 18px}
-    .agx-who{grid-template-columns:32px minmax(0,1fr)}
-    .agx-zone{grid-column:2;justify-self:start}
-    .agx-steps>div{grid-template-columns:minmax(0,1fr);gap:4px}
-    .agx-rows li{grid-template-columns:88px minmax(0,1fr) auto;gap:8px}
+    .agx-turn,.agx-prof,.agx-insp{padding:16px 14px 18px}
+    .agx-who{grid-template-columns:38px minmax(0,1fr)}
+    .agx-who-r{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 12px}
+    .agx-steps>div,.agx-why dl>div,.agx-defs>div{grid-template-columns:minmax(0,1fr);gap:4px}
+    .agx-rows li{grid-template-columns:96px minmax(0,1fr) auto;gap:8px}
     .agx-out{padding:14px 12px}
-    .agx-ctl{grid-template-columns:minmax(0,1fr);gap:9px;padding:11px 12px 12px}
+    .agx-line{grid-template-columns:92px minmax(0,1fr)}
+    .agx-facts,.agx-ends,.agx-lanes{grid-template-columns:minmax(0,1fr)}
+    .agx-priv,.agx-real,.agx-sim{padding:16px 14px 18px}
+    .agx-ctl{grid-template-columns:minmax(0,1fr);gap:9px;padding:15px 12px 12px}
+    .agx-btns button{flex:1 1 0;padding:0 10px}
+    .agx-btns [data-agx="play"]{flex:1.5 1 0;min-width:0;padding:0 12px}
+    .agx-reg-f .agx-btns{flex:1 1 100%}
     .agx-now,.agx-note{white-space:normal}
+    .agx-note{display:none}
+  }
+  @media (max-width:430px){
+    .agx-line{grid-template-columns:minmax(0,1fr);gap:2px}
+    .agx-line .agx-rev{margin-left:0}
+    .agx-line dd>span:has(.agx-rev){display:flex;flex-direction:column;align-items:flex-start;gap:5px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .arrows,.seg .thumb::after,.agx-rail button[aria-selected="true"]::after,.agx-rail [aria-selected="true"]+.agx-wall::after{background:var(--green)}
+    .arrows,.seg .thumb::after,.agx-rail button[aria-selected="true"]::after{background:var(--green)}
     .arrows.dk,.seg.dk .thumb::after{background:var(--green-bright)}
   }
   /* a place that a link has just brought into view takes the focus without drawing a ring around itself */
