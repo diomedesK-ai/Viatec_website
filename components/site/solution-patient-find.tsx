@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
+import { PF_AGENTS, PF_RUNS } from "./agents-patient-find"
 import { useCare } from "./use-care"
 
 // Solution: Patient Find.
@@ -15,7 +17,7 @@ export function PatientFindPage() {
           <p className="crumb"><Link href="/solutions">Solutions</Link><span>Find and reach</span></p>
           <h1>Patient Find</h1>
           <p className="lede">Reach the physicians whose patients are still undiagnosed, or about to choose a treatment. The field sees a physician, a tier and a next step. Never a patient.</p>
-          <p className="marks"><span className="mark">Preview</span><span className="mark ok">Patients stay anonymous</span><span className="mark ok">Lift measured against a control group</span></p>
+          <p className="marks"><span className="mark">Preview</span><span className="mark ok">Patients stay anonymous</span><span className="mark ok">Lift measured against a control group</span><AgentsBadge to="agents-rare" /></p>
           <p className="case-for"><span><b>For</b>Brand and field teams</span><span><b>Metric</b>Time to diagnosis, new patient starts</span></p>
         </div>
       </section>
@@ -34,6 +36,7 @@ export function PatientFindPage() {
                 <div><dt>Physicians hear</dt><dd>What to look for and when to test.</dd></div>
               </dl>
               <p className="fine src">Source: Rouyer et al., European Journal of Neurology, 2024.</p>
+              <p className="case-nav"><AgentsButton drawer="agents-rare" /></p>
             </div>
             <div className="case-ill">
               <div className="ill" role="group" aria-label="Illustration of a weekly worklist: four physicians shown by masked identifier and specialty, each with a tier, their own recent signal and a next step. Each next step opens the brief.">
@@ -49,6 +52,7 @@ export function PatientFindPage() {
                 <p className="ill-f">The tier comes from anonymous patients who fit the pattern. <b>1 physician in 10 is held back as a control group</b>, so the lift is measured.</p>
               </div>
             </div>
+            <AgentsDrawer id="agents-rare" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.rare]} />
           </div>
         </div>
       </section>
@@ -67,6 +71,7 @@ export function PatientFindPage() {
                 <div><dt>Physicians hear</dt><dd>What to test before treating, in the brand's approved content.</dd></div>
               </dl>
               <p className="fine src">Source: Baser et al., Journal of Health Economics and Outcomes Research, 2023. No oncology result is quoted on this page.</p>
+              <p className="case-nav"><AgentsButton drawer="agents-oncology" /></p>
             </div>
             <div className="case-ill">
               <div className="ill" role="group" aria-label="Illustration of decision windows open this week: counts for first treatment, switch and next line, and four physicians shown by masked identifier with their window, tier and approved brief. Each brief can be opened.">
@@ -82,6 +87,7 @@ export function PatientFindPage() {
                 <p className="ill-f">Sample figures. <b>A backtest on the brand's own past treatment starts</b> measures the real lead time before any outreach begins.</p>
               </div>
             </div>
+            <AgentsDrawer id="agents-oncology" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.oncology]} />
           </div>
         </div>
       </section>
@@ -144,22 +150,27 @@ export function PatientFindPage() {
               <p className="scn-k"><span>Rare disease</span><span className="mark">Preview</span></p>
               <h3>Find the physicians of undiagnosed patients</h3>
               <p>Anonymous patients who match the pattern of diagnosed patients are flagged. The field sees a tier for each physician, never a patient.</p>
+              <AgentsButton tile drawer="agents-rare" />
             </article>
             <article data-team="brand field">
               <p className="scn-k"><span>Oncology</span><span className="mark">Preview</span></p>
               <h3>Reach a physician before the treatment choice</h3>
               <p>Three decision moments are flagged: first treatment, switch and next line.</p>
+              <AgentsButton tile drawer="agents-oncology" />
             </article>
             <article data-team="field brand">
               <p className="scn-k"><span></span><span className="mark">Preview</span></p>
               <h3>Give the field a weekly worklist</h3>
               <p>A physician, a tier, their own signal and a next step, with a brief built from approved content only.</p>
+              <AgentsButton tile drawer="agents-more" run="run-pf-worklist" />
             </article>
             <article data-team="brand">
               <p className="scn-k"><span></span><span className="mark">Preview</span></p>
               <h3>Measure the lift</h3>
               <p>One physician in ten is held back as a control group, so the lift is measured.</p>
+              <AgentsButton tile drawer="agents-more" run="run-pf-lift" />
             </article>
+            <AgentsDrawer lone id="agents-more" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.worklist, PF_RUNS.lift]} />
           </div>
         </div>
       </section>

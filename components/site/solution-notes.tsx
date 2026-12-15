@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
+import { NI_AGENTS, NI_RUNS } from "./agents-notes"
 import { useCare } from "./use-care"
 
 // Solution: Notes Intelligence.
@@ -15,7 +17,7 @@ export function NotesIntelligencePage() {
           <p className="crumb"><Link href="/solutions">Solutions</Link><span>Every stage</span></p>
           <h1>Notes Intelligence</h1>
           <p className="lede">Most of what happens to a patient between a referral and a refill is written down by a nurse or a case manager, in shorthand. Graffs.io reads those notes with the records: who said it, which source decides and what is still open.</p>
-          <p className="marks"><span className="mark ok">Reads care-team notes, shorthand included</span><span className="mark ok">Every finding shows its evidence</span></p>
+          <p className="marks"><span className="mark ok">Reads care-team notes, shorthand included</span><span className="mark ok">Every finding shows its evidence</span><AgentsBadge to="agents-notes" /></p>
           <p className="case-for"><span><b>For</b>Patient services and market access</span><span><b>Metric</b>Time to first shipment, persistence</span></p>
         </div>
       </section>
@@ -119,7 +121,11 @@ export function NotesIntelligencePage() {
             </div>
           </div>
           </div>
-          <p className="fine vs-fine">Illustrations on synthetic notes. They show how the notes are read, and are not a benchmark.</p>
+          <div className="agx-cue">
+            <AgentsButton drawer="agents-notes" />
+            <p className="fine vs-fine">Illustrations on synthetic notes. They show how the notes are read, and are not a benchmark.</p>
+          </div>
+          <AgentsDrawer lone follow="vs" id="agents-notes" product="Notes Intelligence" agents={NI_AGENTS} runs={[NI_RUNS.gap, NI_RUNS.letter, NI_RUNS.handoff]} />
         </div>
       </section>
 
@@ -201,20 +207,25 @@ export function NotesIntelligencePage() {
             <article data-team="services access">
               <h3>Read every note, not a sample</h3>
               <p>In one program more than 100,000 care-team notes were read, with the shipment and authorization records.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ni-every" />
             </article>
             <article data-team="services access">
               <h3>Search the notes in plain language</h3>
               <p>Ask what the notes say about a payer, a pharmacy or a reason, and open the notes behind the answer.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ni-search" />
             </article>
             <article data-team="access services">
               <h3>Catch the reason the letter corrects</h3>
               <p>A document outranks what was said on the phone, and its date starts the appeal clock.</p>
+              <AgentsButton tile drawer="agents-notes" run="run-ni-letter" />
             </article>
             <article data-team="services">
               <h3>Keep every fact in a line</h3>
               <p>One line of a note as a record, each fact tied to the words that support it.</p>
               <p className="scn-m"><span className="mark">In development</span></p>
+              <AgentsButton tile drawer="agents-more" run="run-ni-record" />
             </article>
+            <AgentsDrawer lone id="agents-more" product="Notes Intelligence" agents={NI_AGENTS} runs={[NI_RUNS.every, NI_RUNS.search, NI_RUNS.record]} />
           </div>
         </div>
       </section>
