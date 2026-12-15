@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
+import { AD_AGENTS, AD_RUNS } from "./agents-adherence"
 import { useCare } from "./use-care"
 
 // Solution: Adherence Intelligence.
@@ -15,7 +17,7 @@ export function AdherencePage() {
           <p className="crumb"><Link href="/solutions">Solutions</Link><span>Stay</span></p>
           <h1>Adherence Intelligence</h1>
           <p className="lede">Tell a stalled refill from a patient who quit, and see the reason behind each gap. At one customer this found more than $20M in three-year savings, in one month.</p>
-          <p className="marks"><span className="mark ok">Reads the care-team notes</span><span className="mark ok">Every finding shows its evidence</span></p>
+          <p className="marks"><span className="mark ok">Reads the care-team notes</span><span className="mark ok">Every finding shows its evidence</span><AgentsBadge to="agents-stay" /></p>
           <p className="case-for"><span><b>For</b>Patient services</span><span><b>Metric</b>Persistence</span></p>
         </div>
       </section>
@@ -32,6 +34,7 @@ export function AdherencePage() {
                 <div><dt>We show</dt><dd>The reason behind each gap, on the patient's timeline.</dd></div>
                 <div><dt>The team gets</dt><dd>A risk score for each patient, with the drivers behind it.</dd></div>
               </dl>
+              <p className="case-nav"><AgentsButton drawer="agents-stay" /></p>
             </div>
             <div className="case-ill">
               <div className="stay wait" id="stay" role="img" aria-label="Illustration: one refill gap, as the feed shows it and as the care-team note explains it, followed by the loop from a flagged gap to a shipped refill.">
@@ -57,6 +60,7 @@ export function AdherencePage() {
                 </div>
               </div>
             </div>
+            <AgentsDrawer id="agents-stay" product="Adherence Intelligence" agents={AD_AGENTS} runs={[AD_RUNS.stalled]} />
           </div>
         </div>
       </section>
@@ -138,15 +142,19 @@ export function AdherencePage() {
             <article data-team="services">
               <h3>Tell a stalled refill from a patient who quit</h3>
               <p>Care-team notes are read with the shipment and authorization records, on one timeline for each patient.</p>
+              <AgentsButton tile drawer="agents-stay" />
             </article>
             <article data-team="services">
               <h3>Know who is at risk of stopping</h3>
               <p>A risk score for each patient, with the drivers behind it.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ad-risk" />
             </article>
             <article data-team="services">
               <h3>Catch a gap from the notes</h3>
               <p>Alerts raised from what the care team wrote down.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ad-notes" />
             </article>
+            <AgentsDrawer lone id="agents-more" product="Adherence Intelligence" agents={AD_AGENTS} runs={[AD_RUNS.risk, AD_RUNS.notes]} />
           </div>
         </div>
       </section>

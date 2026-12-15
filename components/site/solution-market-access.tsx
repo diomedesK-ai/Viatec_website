@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
+import { MA_AGENTS, MA_RUNS } from "./agents-market-access"
 import { useCare } from "./use-care"
 
 // Solution: Market Access Intelligence.
@@ -15,7 +17,7 @@ export function MarketAccessPage() {
           <p className="crumb"><Link href="/solutions">Solutions</Link><span>Start</span></p>
           <h1>Market Access Intelligence</h1>
           <p className="lede">See where new starts are held up between the referral and the first shipment, payer by payer and step by step, with the notes and documents behind each decision.</p>
-          <p className="marks"><span className="mark ok">Every finding shows its evidence</span><span className="mark ok">A person approves</span></p>
+          <p className="marks"><span className="mark ok">Every finding shows its evidence</span><span className="mark ok">A person approves</span><AgentsBadge to="agents-start" /></p>
           <p className="case-for"><span><b>For</b>Market access and patient services</span><span><b>Metric</b>Time to first shipment</span></p>
         </div>
       </section>
@@ -32,6 +34,7 @@ export function MarketAccessPage() {
                 <div><dt>By payer</dt><dd>Approvals, denials and the time each decision takes.</dd></div>
                 <div><dt>Behind a denial</dt><dd>The notes and documents on file, searchable in plain language.</dd></div>
               </dl>
+              <p className="case-nav"><AgentsButton drawer="agents-start" /></p>
             </div>
             <div className="case-ill">
               <div className="ill" role="img" aria-label="Illustration of a funnel from referral to first shipment: 860 referrals, 792 benefits verified, 731 authorizations submitted, 570 approved and 512 first shipments. The biggest drop is between submitted and approved.">
@@ -50,6 +53,7 @@ export function MarketAccessPage() {
                 <p className="ill-f"><b>Biggest drop: authorization submitted to approved.</b> Most returned requests were missing clinical notes.</p>
               </div>
             </div>
+            <AgentsDrawer id="agents-start" product="Market Access Intelligence" agents={MA_AGENTS} runs={[MA_RUNS.start]} />
           </div>
         </div>
       </section>
@@ -92,15 +96,19 @@ export function MarketAccessPage() {
             <article data-team="access services">
               <h3>See where new starts stall</h3>
               <p>Every step from referral to first shipment, and where patients drop.</p>
+              <AgentsButton tile drawer="agents-start" />
             </article>
             <article data-team="access">
               <h3>Compare payers</h3>
               <p>Approvals, denials and the time each decision takes, payer by payer.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ma-payers" />
             </article>
             <article data-team="access services">
               <h3>Read what is behind a denial</h3>
               <p>The notes and documents on file, searchable in plain language.</p>
+              <AgentsButton tile drawer="agents-more" run="run-ma-denial" />
             </article>
+            <AgentsDrawer lone id="agents-more" product="Market Access Intelligence" agents={MA_AGENTS} runs={[MA_RUNS.payers, MA_RUNS.denial]} />
           </div>
         </div>
       </section>
