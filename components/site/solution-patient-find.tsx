@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
-import { PF_AGENTS, PF_RUNS } from "./agents-patient-find"
+import { PF_AGENTS, PF_RUNS, PF_TEAM } from "./agents-patient-find"
 import { useCare } from "./use-care"
 
 // Solution: Patient Find.
@@ -52,7 +52,7 @@ export function PatientFindPage() {
                 <p className="ill-f">The tier comes from anonymous patients who fit the pattern. <b>1 physician in 10 is held back as a control group</b>, so the lift is measured.</p>
               </div>
             </div>
-            <AgentsDrawer id="agents-rare" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.rare]} />
+            <AgentsDrawer id="agents-rare" product="Patient Find" team={PF_TEAM} agents={PF_AGENTS} runs={[PF_RUNS.rare]} />
           </div>
         </div>
       </section>
@@ -87,7 +87,7 @@ export function PatientFindPage() {
                 <p className="ill-f">Sample figures. <b>A backtest on the brand's own past treatment starts</b> measures the real lead time before any outreach begins.</p>
               </div>
             </div>
-            <AgentsDrawer id="agents-oncology" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.oncology]} />
+            <AgentsDrawer id="agents-oncology" product="Patient Find" team={PF_TEAM} agents={PF_AGENTS} runs={[PF_RUNS.oncology]} />
           </div>
         </div>
       </section>
@@ -170,7 +170,7 @@ export function PatientFindPage() {
               <p>One physician in ten is held back as a control group, so the lift is measured.</p>
               <AgentsButton tile drawer="agents-more" run="run-pf-lift" />
             </article>
-            <AgentsDrawer lone id="agents-more" product="Patient Find" agents={PF_AGENTS} runs={[PF_RUNS.worklist, PF_RUNS.lift]} />
+            <AgentsDrawer lone id="agents-more" product="Patient Find" team={PF_TEAM} agents={PF_AGENTS} runs={[PF_RUNS.worklist, PF_RUNS.lift]} />
           </div>
         </div>
       </section>

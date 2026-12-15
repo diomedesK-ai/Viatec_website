@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
-import { AD_AGENTS, AD_RUNS } from "./agents-adherence"
+import { AD_AGENTS, AD_RUNS, AD_TEAM } from "./agents-adherence"
 import { useCare } from "./use-care"
 
 // Solution: Adherence Intelligence.
@@ -60,7 +60,7 @@ export function AdherencePage() {
                 </div>
               </div>
             </div>
-            <AgentsDrawer id="agents-stay" product="Adherence Intelligence" agents={AD_AGENTS} runs={[AD_RUNS.stalled]} />
+            <AgentsDrawer id="agents-stay" product="Adherence Intelligence" team={AD_TEAM} agents={AD_AGENTS} runs={[AD_RUNS.stalled]} />
           </div>
         </div>
       </section>
@@ -154,7 +154,7 @@ export function AdherencePage() {
               <p>Alerts raised from what the care team wrote down.</p>
               <AgentsButton tile drawer="agents-more" run="run-ad-notes" />
             </article>
-            <AgentsDrawer lone id="agents-more" product="Adherence Intelligence" agents={AD_AGENTS} runs={[AD_RUNS.risk, AD_RUNS.notes]} />
+            <AgentsDrawer lone id="agents-more" product="Adherence Intelligence" team={AD_TEAM} agents={AD_AGENTS} runs={[AD_RUNS.risk, AD_RUNS.notes]} />
           </div>
         </div>
       </section>

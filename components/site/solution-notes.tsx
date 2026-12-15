@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
-import { NI_AGENTS, NI_RUNS } from "./agents-notes"
+import { NI_AGENTS, NI_RUNS, NI_TEAM } from "./agents-notes"
 import { useCare } from "./use-care"
 
 // Solution: Notes Intelligence.
@@ -125,7 +125,7 @@ export function NotesIntelligencePage() {
             <AgentsButton drawer="agents-notes" />
             <p className="fine vs-fine">Illustrations on synthetic notes. They show how the notes are read, and are not a benchmark.</p>
           </div>
-          <AgentsDrawer lone follow="vs" id="agents-notes" product="Notes Intelligence" agents={NI_AGENTS} runs={[NI_RUNS.gap, NI_RUNS.letter, NI_RUNS.handoff]} />
+          <AgentsDrawer lone follow="vs" id="agents-notes" product="Notes Intelligence" team={NI_TEAM} agents={NI_AGENTS} runs={[NI_RUNS.gap, NI_RUNS.letter, NI_RUNS.handoff]} />
         </div>
       </section>
 
@@ -225,7 +225,7 @@ export function NotesIntelligencePage() {
               <p className="scn-m"><span className="mark">In development</span></p>
               <AgentsButton tile drawer="agents-more" run="run-ni-record" />
             </article>
-            <AgentsDrawer lone id="agents-more" product="Notes Intelligence" agents={NI_AGENTS} runs={[NI_RUNS.every, NI_RUNS.search, NI_RUNS.record]} />
+            <AgentsDrawer lone id="agents-more" product="Notes Intelligence" team={NI_TEAM} agents={NI_AGENTS} runs={[NI_RUNS.every, NI_RUNS.search, NI_RUNS.record]} />
           </div>
         </div>
       </section>

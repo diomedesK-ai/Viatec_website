@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { AgentsBadge, AgentsButton, AgentsDrawer } from "./agents"
-import { MA_AGENTS, MA_RUNS } from "./agents-market-access"
+import { MA_AGENTS, MA_RUNS, MA_TEAM } from "./agents-market-access"
 import { useCare } from "./use-care"
 
 // Solution: Market Access Intelligence.
@@ -53,7 +53,7 @@ export function MarketAccessPage() {
                 <p className="ill-f"><b>Biggest drop: authorization submitted to approved.</b> Most returned requests were missing clinical notes.</p>
               </div>
             </div>
-            <AgentsDrawer id="agents-start" product="Market Access Intelligence" agents={MA_AGENTS} runs={[MA_RUNS.start]} />
+            <AgentsDrawer id="agents-start" product="Market Access Intelligence" team={MA_TEAM} agents={MA_AGENTS} runs={[MA_RUNS.start]} />
           </div>
         </div>
       </section>
@@ -108,7 +108,7 @@ export function MarketAccessPage() {
               <p>The notes and documents on file, searchable in plain language.</p>
               <AgentsButton tile drawer="agents-more" run="run-ma-denial" />
             </article>
-            <AgentsDrawer lone id="agents-more" product="Market Access Intelligence" agents={MA_AGENTS} runs={[MA_RUNS.payers, MA_RUNS.denial]} />
+            <AgentsDrawer lone id="agents-more" product="Market Access Intelligence" team={MA_TEAM} agents={MA_AGENTS} runs={[MA_RUNS.payers, MA_RUNS.denial]} />
           </div>
         </div>
       </section>
